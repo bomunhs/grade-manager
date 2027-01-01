@@ -2237,23 +2237,13 @@ body.precision-theme #studentNumberCurrent{min-height:40px;display:flex;align-it
 body.precision-theme #toolWorkspace[data-tool=student-numbers]{--pr-dialog-width:820px;height:min(580px,calc(100dvh - 64px))}
 @media(max-width:600px){body.precision-theme .school-heading-actions{width:100%;justify-content:flex-start}body.precision-theme .school-heading-actions button{flex:1}body.precision-theme .student-number-fields{grid-template-columns:1fr}body.precision-theme .student-delete-counts{gap:6px}body.precision-theme .student-delete-counts>div{padding:10px 8px}}
 </style></head>
-<body class="workspace-v90 precision-theme" data-school-input-method="file"><div id="nxLogin" class="lg"><form id="nxLoginForm" class="lg-card" autocomplete="off" onsubmit="this.dataset.go='1';return false">
-<div class="lg-brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#16756b"/><path d="m12 18 12-6 12 6-12 6-12-6Zm0 8 12 6 12-6M12 33l12 6 12-6" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>성적자료 관리</strong><span>보문고등학교</span></div></div>
-<div class="lg-field"><label for="nxLoginId">아이디</label><div class="lg-in"><input type="text" id="nxLoginId" placeholder="선생님 성함" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false"></div></div>
-<div class="lg-field"><label for="nxLoginPw">비밀번호</label><div class="lg-in"><input type="text" id="nxLoginPw" class="lg-pw" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" id="nxLoginEye" class="lg-eye">보기</button></div><p id="nxLoginIme" class="lg-ime" hidden></p></div>
-<div class="lg-stay"><label><input type="checkbox" id="nxLoginKeep" checked><span>이 컴퓨터에서 계속 로그인</span></label><p>여럿이 사용하는 컴퓨터에서는 체크를 해제하세요.</p></div>
-<p id="nxLoginErr" class="lg-err" role="alert" hidden></p>
-<button type="submit" id="nxLoginGo" class="primary">로그인</button>
-<p class="lg-foot">비밀번호를 모르시면 교육연구부에 문의해 주세요.<br><a id="nxLoginGuide" class="lg-link" href="guide.html" target="_blank" rel="noopener">사용 안내</a><span class="lg-dot" aria-hidden="true">·</span><button type="button" id="nxLoginFile" class="lg-link">로그인하지 않고 PC 파일 열기</button></p>
-</form></div>
-<script id="nx-login-first">/* 로그인해 둔 컴퓨터에서는 로그인 화면 없이 바로 연다. 계속 로그인을 끄고 들어왔으면 새로 고침했을 때만 이어서 쓴다. */
+<body class="workspace-v90 precision-theme" data-school-input-method="file"><div id="nxLogin" class="lg" hidden></div>
+<script src="https://bomunhs.github.io/account/login.js?v=3"></script>
+<script id="nx-login-first">/* 모든 웹앱이 함께 쓰는 로그인. 로그인되어 있으면 로그인 화면 없이 바로 연다. */
 (() => {
-  const layer = document.getElementById('nxLogin'), key = 'gradeVault.login.v1', at = place => { try { return !!window[place].getItem(key); } catch (e) { return false; } }; let last = '';
-  try { const nav = performance.getEntriesByType('navigation')[0]; if (!nav || nav.type !== 'reload') sessionStorage.removeItem(key); } catch (e) { /* 저장 공간을 못 쓰는 브라우저 */ }
-  if (at('sessionStorage') || at('localStorage')) { layer.hidden = true; return; }
-  document.documentElement.classList.add('lg-on');
-  try { last = Object.keys(JSON.parse(localStorage.getItem('gradeVault.device.v1') || '{}')).pop() || ''; if (localStorage.getItem('gradeVault.keep.v1') === 'false') document.getElementById('nxLoginKeep').checked = false; } catch (e) { last = ''; }
-  const id = document.getElementById('nxLoginId'), pw = document.getElementById('nxLoginPw'); id.value = last; (last ? pw : id).focus();
+  for (const place of ['localStorage', 'sessionStorage']) try { for (const k of ['gradeVault.login.v1', 'gradeVault.device.v1', 'gradeVault.keep.v1']) window[place].removeItem(k); } catch (e) { /* 저장 공간을 못 쓰는 브라우저 */ }
+  window.BomunLinks = [{text: '사용 안내', href: 'guide.html', blank: true}, {text: 'PC 파일 열기', onClick: ({close}) => { if (!window.NxLogin) return; close(); window.NxLogin.openFile(); }}];
+  window.BomunReady = window.BomunLogin ? window.BomunLogin.start('grade-manager', {links: window.BomunLinks}) : null;
 })();
 </script><dialog id="toolWorkspace" aria-labelledby="toolTitle"><div class="tool-shell"><header class="tool-header"><div><button id="toolBack" type="button" class="text-button">← 자료·도구</button><h1 id="toolTitle" tabindex="-1">자료·도구</h1><p id="toolDescription"></p></div><button id="toolClose" type="button" class="secondary" aria-label="자료·도구 닫기">닫기</button></header><div id="toolScroll"><div id="toolDiscardPrompt" class="tool-discard" hidden="" role="alert"><p>아직 반영하지 않은 입력이 있습니다. 입력을 버리고 닫을까요?</p><div><button id="toolKeep" type="button" class="primary">계속 입력</button><button id="toolDiscard" type="button" class="secondary">입력 버리고 닫기</button></div></div><p id="toolStatus" role="status" aria-live="polite" hidden=""></p><div id="toolControls"></div><div id="toolBody"></div><div id="toolPermanent"><section data-tool-permanent="prelim-engine" hidden="" class="tool-converter-static"><div id="preliminary-form"><ol id="preliminarySteps" class="mock-workflow guided-steps" aria-label="가채점 작업 순서"><li><span>1</span>파일 선택</li><li><span>2</span>열 확인·결과 만들기</li><li><span>3</span>학생 확인·성적 반영</li></ol>
 <section class="input-next" aria-labelledby="preliminaryNextTitle"><div><span class="input-kicker">지금 할 일</span><h2 id="preliminaryNextTitle"></h2><p id="preliminaryNextText" role="status" aria-live="polite"></p></div></section>
@@ -3511,7 +3501,7 @@ for(const field of ['1학년반','1학년번호'])input(field).addEventListener(
   $('projectConvert').addEventListener('click',async()=>{if(!project)return;try{await host.convertProject(project);}catch(e){fail(e);}});
   $('projectExcel').addEventListener('click',()=>{if(!project)return;try{host.download(model.exportBytes(project),project.name+'.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');}catch(e){fail(e);}});
   $('projectBackup').addEventListener('click',()=>{if(!project)return;host.download(WorkspaceStore.serializeBundle([],[project]),project.name+'_자료백업.json','application/json;charset=utf-8');host.notice('현재 수정 내용까지 포함한 자료 백업을 생성했습니다.');});
-  ModalDraftEvents.add('host','beforeunload',event=>{if(window.Vault?.bye?.())return;if(dirty||pending().length){event.preventDefault();event.returnValue='';}});
+  ModalDraftEvents.add('host','beforeunload',event=>{if(dirty||pending().length){event.preventDefault();event.returnValue='';}});
   ModalDraftEvents.add('host','manager:restored',()=>{if(catalogReady)reload();});
   ModalDraftEvents.add('host','manager:engine-ready',event=>{model=event.detail.management;metadata=event.detail.metadata;});
 
@@ -4376,7 +4366,16 @@ for(const field of ['1학년반','1학년번호'])input(field).addEventListener(
  for(const type of ['manager:project','manager:status','manager:page'])ModalDraftEvents.add('school-output',type,schedule);
  $('schoolSourceSave').addEventListener('click',async()=>{if(!host.current()||host.isBusy())return;await host.save();refresh();});
  ModalDraftEvents.add('school-output','manager:school-work-saved',e=>{$('schoolArchiveState').textContent='보관 완료: '+e.detail.name;});
- window.NativeSchoolOutput=Object.freeze({refresh:schedule,prepare:useCurrent,state:()=>({source:source?{...source}:null,current:current(),busy:busy||!!loading,loadingKey})});
+ // 조회 화면에 올릴 자료. 파일을 만들 때와 같은 계산을 거친 결과를 그대로 돌려준다.
+ async function data(){
+  if(busy||loading||host.isBusy())throw new Error('다른 작업이 끝난 뒤 다시 눌러 주세요.');busy=true;refresh();
+  try{
+   api=await manager.engine();const merge=api.state().merge;if(merge)api.configure({merge:false});
+   try{failedKey='';await useCurrent();await api.generate();if(!current()||!api.state().hasResults)throw new Error('올릴 성적을 만들지 못했습니다. 다시 눌러 주세요.');const box={};new Function('window',api.output('js').text)(box);return box.NaesinData;}
+   finally{if(merge)api.configure({merge:true});}
+  }finally{busy=false;refresh();}
+ }
+ window.NativeSchoolOutput=Object.freeze({data,refresh:schedule,prepare:useCurrent,state:()=>({source:source?{...source}:null,current:current(),busy:busy||!!loading,loadingKey})});
  window.ToolCleanup?.register('school-output',()=>{$('schoolOutputHtml').value='';},()=>false,()=>busy||!!loading||!!api?.state().busy);
  manager.engine().then(a=>{api=a;schedule();}).catch(e=>manager.notice(e.message,true));refresh();
 })();
@@ -6312,7 +6311,7 @@ function rail(){
 (()=>{'use strict';
  const $=id=>document.getElementById(id),host=window.ProjectHost,manager=window.ManagerHost,box=$('toolWorkspace');
  const nativeShow=HTMLDialogElement.prototype.showModal,nativeClose=HTMLDialogElement.prototype.close;
- const labels={'student-numbers':'학생 관리번호 변경','roster-history':'명렬표 반영 이력','school-output':'내신 배포 파일 만들기','mock-output':'모의고사 배포 파일 만들기',transfer:'이전 학교 성적','mock-history':'보관 성적표',catalog:'자료·도구',collection:'학년 자료 모으기',manage:'자료 만들기·목록','settings-edit':'기본 정보 수정',settings:'JSON 파일 관리','school-import':'내신 통합 엑셀 가져오기','students-import':'학생마스터 엑셀 가져오기','prelim-import':'가채점 결과 엑셀 가져오기','connection-audit':'학생 정보 점검','prelim-engine':'가채점 엑셀 만들기','mock-forms':'가채점 양식 관리','school-converter':'내신 엑셀 변환','mock-converter':'모의고사 파일 변환','subjects-import':'과목·시험 일괄 등록','subjects-manage':'과목 관리','exams-manage':'시험 관리','grades-import':'내신 성적 엑셀 입력','cuts-import':'분할점수 엑셀 입력','batch-neis':'여러 시험 나이스 입력',history:'수정 기록',versions:'성적표 비교',archive:'내신 작업·파일','mock-archive':'모의고사 생성 결과',overview:'자료 현황'};
+ const labels={'student-numbers':'학생 관리번호 변경','roster-history':'명렬표 반영 이력','school-output':'내신 성적조회에 올리기','mock-output':'모의고사 배포 파일 만들기',transfer:'이전 학교 성적','mock-history':'보관 성적표',catalog:'자료·도구',collection:'학년 자료 모으기',manage:'자료 만들기·목록','settings-edit':'기본 정보 수정',settings:'JSON 파일 관리','school-import':'내신 통합 엑셀 가져오기','students-import':'학생마스터 엑셀 가져오기','prelim-import':'가채점 결과 엑셀 가져오기','connection-audit':'학생 정보 점검','prelim-engine':'가채점 엑셀 만들기','mock-forms':'가채점 양식 관리','school-converter':'내신 엑셀 변환','mock-converter':'모의고사 파일 변환','subjects-import':'과목·시험 일괄 등록','subjects-manage':'과목 관리','exams-manage':'시험 관리','grades-import':'내신 성적 엑셀 입력','cuts-import':'분할점수 엑셀 입력','batch-neis':'여러 시험 나이스 입력',history:'수정 기록',versions:'성적표 비교',archive:'내신 작업·파일','mock-archive':'모의고사 생성 결과',overview:'자료 현황'};
  const routes={naesin:'school-output','mock-output':'mock-output',transfer:'transfer',tools:'catalog',collection:'collection',manage:'manage',settings:'settings',subjects:'subjects-manage',history:'history',versions:'versions',archive:'archive','mock-archive':'mock-archive',overview:'overview','connection-audit':'connection-audit','mock-forms':'mock-forms',preliminary:'prelim-import'};
  const toolRoutes={'school-output':'naesin','mock-output':'mock-output',transfer:'transfer','mock-history':'mock',catalog:'tools','subjects-import':'subjects','subjects-manage':'subjects','exams-manage':'subjects','grades-import':'school-import','cuts-import':'cuts','batch-neis':'neis','students-import':'students','school-import':'manage','prelim-import':'preliminary','prelim-engine':'preliminary','school-converter':'naesin','mock-converter':'mock-output','settings-edit':'manage'};
  const cleanupKey=key=>['subjects-manage','exams-manage'].includes(key)?'subjects-import':key;
@@ -6520,7 +6519,7 @@ function rail(){
  $('jsonSessionFile').addEventListener('change',()=>openFile($('jsonSessionFile').files[0]));
  ModalDraftEvents.add('file-session','workspace:session-changed',markChanged);
  ModalDraftEvents.add('file-session','manager:project',()=>{const now=currentStamp();if(now===lastCurrent)return;const same=currentId(now)===currentId(lastCurrent);lastCurrent=now;epoch++;if(modalState){if(same)modalState.edit=true;else{modalState.edit=false;modalState.switched=true;}return;}if(quiet)return;edited=same;notify();});
- ModalDraftEvents.add('file-session','beforeunload',e=>{if(window.Vault?.bye?.())return;if(dirty()||host.pendingInputs().length){e.preventDefault();e.returnValue='';}});
+ ModalDraftEvents.add('file-session','beforeunload',e=>{if(dirty()||host.pendingInputs().length){e.preventDefault();e.returnValue='';}});
  for(const key of ['manage','settings'])window.ToolCleanup?.register(key,cancelRead,()=>reading,()=>saving);
  ModalDraftEvents.add('file-session','filesession:state',()=>host.fileStatus());
  function modalBegin(){if(modalState||saving||reading)throw Error('파일 처리를 마친 뒤 작업창을 여세요.');modalState={name,changed,edited,quiet,lastCurrent,lastDownload,touched:false,edit:false,switched:false};quiet=true;}
@@ -7889,7 +7888,13 @@ body.nx #toolTitle:focus{outline:none}
 #studentTable .nx-moved-note,#studentDetailName .nx-moved-note{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:#eceff0;font-size:12px;font-weight:600;line-height:1.7;color:#56666b;vertical-align:middle;letter-spacing:0}
 .nx-move-date{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600;color:#33424a}.nx-move-date input{width:170px;height:42px;padding:0 12px;border:1px solid #c5d0d0;border-radius:9px;font:inherit;font-size:15px;font-weight:400;color:#1f2a2e;background:#fff}
 .nx-move-list{margin:14px 0 0;padding-left:19px;font-size:14.5px;line-height:1.8;color:#333;word-break:keep-all}
-/* 로그인 화면 */
+/* 내신 성적조회에 올리기 */
+.po-up .po-now{margin:14px 0 0;color:#56666b;font-size:14px}.po-up .po-now.error{color:#b3261e}
+.po-links{display:flex;gap:18px;margin-top:10px}.po-links button{padding:0}.po-links[hidden],.po-links [hidden]{display:none}.po-open{margin-left:auto;color:#16756b;font-weight:600}
+.po-files{margin-top:0}.po-files>.po-row:first-of-type{margin-top:14px}.po-files>.po-act{padding-bottom:8px}
+.ac-open{display:inline-flex;align-items:center;height:38px;padding:0 15px;border-radius:7px;background:#16756b;color:#fff;font-size:14px;font-weight:600;text-decoration:none}.ac-open:hover{background:#125f57}
+.ac-table td.ac-none{color:#a23b2d}
+/* 로그인하지 못했을 때의 안내 */
 .lg{position:fixed;inset:0;z-index:2147483600;display:flex;align-items:center;justify-content:center;padding:24px;background:#f8fafb;overflow:auto}.lg[hidden]{display:none}
 html.lg-on body>*:not(#nxLogin){visibility:hidden!important}
 .lg-card{width:min(400px,100%);margin:auto;padding:34px 34px 28px;border:1px solid #dfe5e6;border-radius:14px;background:#fff;box-shadow:0 10px 34px rgba(24,48,44,.07);text-align:left}.lg-card[hidden]{display:none}
@@ -8755,52 +8760,10 @@ window.NxMerge = Object.freeze({plan, Unsure, wordsOf});
 })();
 
 </script>
-<script id="hangul-keys">
-/* 한글 자판(두벌식)과 영어 자판의 같은 자리
-   - typed: 한글 상태에서 친 글자를 같은 자리의 영어로 바꾼다.  예) 맑은 → akfrdms
-   - hangul: 영어 상태에서 친 글자를 한글 상태에서 쳤을 때의 글자로 바꾼다.  예) akfrdms → 맑은
-   비밀번호를 한글로 쳤는지 영어로 쳤는지 몰라도 로그인할 수 있게 하는 데 쓴다. */
-(() => {
-'use strict';
-const CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ', JUNG = 'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ', JONG = ' ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ';
-const KEY = {ㄱ: 'r', ㄲ: 'R', ㄴ: 's', ㄷ: 'e', ㄸ: 'E', ㄹ: 'f', ㅁ: 'a', ㅂ: 'q', ㅃ: 'Q', ㅅ: 't', ㅆ: 'T', ㅇ: 'd', ㅈ: 'w', ㅉ: 'W', ㅊ: 'c', ㅋ: 'z', ㅌ: 'x', ㅍ: 'v', ㅎ: 'g',
-  ㅏ: 'k', ㅐ: 'o', ㅑ: 'i', ㅒ: 'O', ㅓ: 'j', ㅔ: 'p', ㅕ: 'u', ㅖ: 'P', ㅗ: 'h', ㅛ: 'y', ㅜ: 'n', ㅠ: 'b', ㅡ: 'm', ㅣ: 'l'};
-const PAIR = {ㄳ: 'ㄱㅅ', ㄵ: 'ㄴㅈ', ㄶ: 'ㄴㅎ', ㄺ: 'ㄹㄱ', ㄻ: 'ㄹㅁ', ㄼ: 'ㄹㅂ', ㄽ: 'ㄹㅅ', ㄾ: 'ㄹㅌ', ㄿ: 'ㄹㅍ', ㅀ: 'ㄹㅎ', ㅄ: 'ㅂㅅ', ㅘ: 'ㅗㅏ', ㅙ: 'ㅗㅐ', ㅚ: 'ㅗㅣ', ㅝ: 'ㅜㅓ', ㅞ: 'ㅜㅔ', ㅟ: 'ㅜㅣ', ㅢ: 'ㅡㅣ'};
-const JOIN = Object.fromEntries(Object.entries(PAIR).map(([a, b]) => [b, a])), JAMO = Object.fromEntries(Object.entries(KEY).map(([a, b]) => [b, a]));
-for (const c of 'abcdefghijklmnopqrstuvwxyz') JAMO[c.toUpperCase()] ??= JAMO[c];   // Shift를 눌러도 같은 글자가 나오는 자리
-const keysOf = jamo => [...(PAIR[jamo] || jamo)].map(j => KEY[j] || j).join('');
-function typed(text) {
-  return [...String(text ?? '').normalize('NFC')].map(c => {
-    const n = c.codePointAt(0) - 0xac00;
-    if (n >= 0 && n < 11172) { const t = JONG[n % 28]; return keysOf(CHO[Math.floor(n / 588)]) + keysOf(JUNG[Math.floor(n % 588 / 28)]) + (t === ' ' ? '' : keysOf(t)); }
-    const w = c.codePointAt(0); if (w > 0xff00 && w < 0xff5f) return String.fromCharCode(w - 0xfee0);   // 전각 글자
-    return c === '\u3000' ? ' ' : keysOf(c);
-  }).join('');
-}
-function hangul(text) {
-  let out = '', a = '', b = '', c = '';   // 첫소리·가운뎃소리·끝소리
-  const flush = () => { out += a && b ? String.fromCodePoint(0xac00 + CHO.indexOf(a) * 588 + JUNG.indexOf(b) * 28 + (c ? JONG.indexOf(c) : 0)) : a + b; a = b = c = ''; };
-  for (const ch of String(text ?? '')) {
-    const j = JAMO[ch]; if (!j) { flush(); out += ch; continue; }
-    if (JUNG.includes(j)) {
-      if (c) { const two = PAIR[c], next = two ? two[1] : c; c = two ? two[0] : ''; flush(); a = next; b = j; }
-      else if (b) { const both = JOIN[b + j]; if (both) b = both; else { flush(); b = j; } }
-      else b = j;
-    } else if (a && b) {
-      if (c) { const both = JOIN[c + j]; if (both) c = both; else { flush(); a = j; } }
-      else if (JONG.includes(j)) c = j; else { flush(); a = j; }
-    } else { flush(); a = j; }
-  }
-  flush(); return out;
-}
-window.HangulKeys = Object.freeze({typed, hangul});
-})();
 
-</script>
-<script id="vault-sync">/* 구글 드라이브 저장: 로그인하면 위쪽 ‘저장’은 드라이브에 저장하고 ‘불러오기’는 드라이브에서 가져온다.
+<script id="vault-sync">/* 구글 드라이브 저장: 공통 로그인을 거치면 위쪽 ‘저장’은 드라이브에 저장하고 ‘불러오기’는 드라이브에서 가져온다.
    - 자료는 기수(입학연도)마다 명단·내신·모의고사 세 묶음으로 나눠 주고받는다.
-   - ‘이 컴퓨터에서 계속 로그인’을 켜면 로그인한 표시를 이 컴퓨터의 브라우저에 두고, 끄면 이 창에만 둔다(창을 닫으면 없어진다).
-     비밀번호와 성적 자료는 브라우저에 저장하지 않는다.
+   - 로그인과 핀번호는 공통 로그인이 맡는다. 성적 자료는 브라우저에 저장하지 않는다.
    - 자료를 바꿀 때는 기존 관리 도구의 반영 경로(ProjectHost.apply / applyCollection)만 쓴다. */
 (() => {
 'use strict';
@@ -8808,34 +8771,21 @@ const V = window.VaultParts, host = window.ProjectHost, manager = window.Manager
 const $ = id => document.getElementById(id);
 const el = (tag, text, cls) => { const n = document.createElement(tag); if (text != null) n.textContent = String(text); if (cls) n.className = cls; return n; };
 const PARTS = V.PARTS, ORDER = ['roster', 'school', 'mock'];
-const SERVER = 'https://script.google.com/macros/s/AKfycbwsl6lHuvrlNpowSZ6AKG71KrtnvGTyYp_a6-J17-NewrIaBvV_j4vOk7B2jywTNjY_/exec';                                             // 웹 앱 주소. 로그인하지 않으면 이 주소로는 아무 자료도 받을 수 없다.
-const LS = {sync: 'gradeVault.sync.v1', device: 'gradeVault.device.v1'}, SPIN = 200000, SALT = 'grade-manager|';   // 비밀번호 계산은 웹 앱(SPIN·SALT)과 같아야 한다.
+const SERVER = 'https://script.google.com/macros/s/AKfycbySBKeFwdwkILCBIViNx4JzzXDRkVmxBQuhJwQAd6UqxOpR5BrOTUFtZTwZK0aCvIKW/exec';   // 성적 서버. 공통 로그인의 통과증이 없으면 이 주소로는 아무 자료도 받을 수 없다.
+const LS = {sync: 'gradeVault.sync.v2'};
 const encoder = new TextEncoder(), decoder = new TextDecoder();
 const read = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v ?? d; } catch { return d; } };
 const write = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
-// 로그인한 표시. 계속 로그인이면 이 컴퓨터(localStorage)에, 아니면 이 창(sessionStorage)에 둔다. 비밀번호가 아니라 웹 앱이 준 표시만 둔다.
-const LOGIN = 'gradeVault.login.v1';
-const kept = {
-  from(place) { try { const v = JSON.parse(window[place].getItem(LOGIN) || 'null'); return v && typeof v.token === 'string' && v.name ? v : null; } catch { return null; } },
-  put(place, v) { try { if (v) window[place].setItem(LOGIN, JSON.stringify(v)); else window[place].removeItem(LOGIN); } catch { /* 저장하지 못해도 이 창에서는 그대로 쓴다. */ } },
-  get() { return this.from('sessionStorage') || this.from('localStorage'); },
-  set(v) { this.put('sessionStorage', v.keep ? null : v); if (v.keep) this.put('localStorage', v); },
-  // 쓰는 동안 새로 받은 표시. 그 사이 다른 창에서 로그아웃했거나 다른 아이디로 바꿨으면 건드리지 않는다.
-  renew(v) { if (!v.keep || this.from('localStorage')?.name === v.name) this.set(v); },
-  // 더 쓸 수 없게 된 표시만 지운다.
-  drop(v) { if (!v.keep) this.put('sessionStorage', null); else if (this.from('localStorage')?.token === v.token) this.put('localStorage', null); },
-  clear() { this.put('sessionStorage', null); this.put('localStorage', null); }
-};
-for (const k of ['gradeVault.conn.v1', 'gradeVault.role.v1']) write(k, null);   // 예전에 쓰던 연결 코드가 이 PC에 남아 있으면 지운다.
+for (const k of ['gradeVault.conn.v1', 'gradeVault.role.v1', 'gradeVault.sync.v1']) write(k, null);   // 예전 서버에서 쓰던 것이 이 PC에 남아 있으면 지운다.
 const STATE = {
   same: '저장됨', 'local-ahead': '저장하지 않은 내용 있음', 'server-ahead': '새로 저장된 내용 있음', both: '내가 수정한 내용과 새로 저장된 내용이 모두 있음',
   'server-only': '불러오지 않음', 'local-only': '저장하지 않음', none: '자료 없음'
 };
 const PULL = ['server-only', 'server-ahead', 'both'], PUSH = ['local-only', 'local-ahead'];
 
-let session = kept.get(), who = null, listing = [], table = [], busy = false, pending = null, lastCheck = 0;
-let checking = !!session, lost = '';   // 위쪽 표시용. lost: ''(괜찮음) · 'net'(인터넷) · 'login'(로그인이 풀림)
-let starting = !!session, opening = null;   // 프로그램을 연 뒤 저장된 자료를 가져오기 시작할 때까지 · 로그인을 확인하는 요청
+let session = null, who = null, listing = [], table = [], busy = false, pending = null, lastCheck = 0;
+let checking = true, lost = '';   // 위쪽 표시용. lost: ''(괜찮음) · 'net'(인터넷)
+let starting = true, opening = null;   // 프로그램을 연 뒤 저장된 자료를 가져오기 시작할 때까지 · 로그인을 확인하는 요청
 let past = null;                       // 예전 저장본을 보고 있을 때 {cohort, items}
 
 /* ---------- 기록: 묶음별로 마지막에 맞춘 판 ---------- */
@@ -8875,30 +8825,25 @@ async function send(url, options, timeout) {
   } finally { clearTimeout(timer); }
 }
 const post = (body, timeout = 300000) => send(SERVER, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(body)}, timeout);
-// 웹 앱이 보내는 말 대신, 화면에서 쓰는 말(저장·불러오기)로 알린다.
-const tidy = s => String(s || '').replace('잘못 적어', '잘못 입력해').replace(/적어 주세요/g, '입력해 주세요').replace('지울 수', '삭제할 수').replace('이미 지운', '이미 삭제한').replace(/지금 비밀번호/g, '현재 비밀번호').replace('고르세요', '선택하세요').replace('뒤에 다시 해 주세요', '뒤에 다시 시도해 주세요');
+// 서버가 보내는 말 대신, 화면에서 쓰는 말(저장·불러오기)로 알린다.
 function trouble(data, action) {
   const text = data.code === 'conflict' ? '그 사이 새로 저장된 내용이 있습니다. ‘저장’을 한 번 더 누르면 그 내용을 먼저 불러와 합친 뒤 저장합니다.'
     : data.code === 'forbidden' && (action === 'put' || action === 'get') ? '이 아이디로는 이 자료를 ' + (action === 'put' ? '저장할' : '불러올') + ' 수 없습니다.'
-    : tidy(data.error) || '처리하지 못했습니다. 잠시 뒤 다시 눌러 주세요.';
+    : data.error || '처리하지 못했습니다. 잠시 뒤 다시 눌러 주세요.';
   const e = new Error(text); e.code = data.code || 'error'; e.data = data; return e;
 }
-let relogin = null;                    // 비밀번호를 다시 묻고 있을 때(여러 자료를 한꺼번에 받다가 로그인이 풀려도 한 번만 묻는다)
-async function api(action, extra = {}, {quiet = false} = {}) {
-  let asked = false, borrowed = false;
-  for (;;) {
-    if (!session) throw Object.assign(new Error('먼저 로그인해 주세요.'), {code: 'login'});
-    const data = await post({action, token: session.token, ...extra});
-    if (data.ok) { if (data.token && session) { session.token = data.token; kept.renew(session); } if (data.me && action === 'list') meet(data.me); return data; }
-    if (data.code !== 'login' || asked) throw trouble(data, action);
-    // 같은 컴퓨터의 다른 창에서 비밀번호를 바꿨으면, 그 창이 받아 둔 표시로 이어서 쓴다.
-    const other = session?.keep && !borrowed ? kept.from('localStorage') : null; borrowed = true;
-    if (other && session && other.name === session.name && other.token !== session.token) { session.token = other.token; continue; }
-    setLost('login');
-    if (quiet) throw trouble(data, action);
-    // 로그인이 풀렸으면 비밀번호만 다시 받고, 하던 일을 그대로 이어 간다.
-    asked = true; Progress.hold(); try { await (relogin ||= window.NxLogin.again(data.error).finally(() => { relogin = null; })); } finally { Progress.release(); }
+// 요청마다 공통 로그인의 통과증을 함께 보낸다. 통과증이 지났으면 새로 받아 한 번 더 보내고, 로그인이 풀렸으면 로그인 화면이 떠서 하던 일을 이어 간다.
+async function call(action, extra = {}, timeout) {
+  for (let again = false; ; again = true) {
+    const data = await post({...extra, action, pass: await window.BomunLogin.pass(again)}, timeout);
+    if (data.ok || data.code !== 'login' || again) return data;
   }
+}
+async function api(action, extra = {}) {
+  if (!session) throw Object.assign(new Error('먼저 로그인해 주세요.'), {code: 'login'});
+  const data = await call(action, extra);
+  if (data.ok) { if (data.me && action === 'list') meet(data.me); return data; }
+  throw trouble(data, action);
 }
 async function streamBytes(bytes, stream) { return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer()); }
 function toBase64(bytes) { let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s); }
@@ -8942,10 +8887,10 @@ function allow(fn) { bypass++; try { return fn(); } finally { bypass--; } }
 function chipState() {
   const chip = $('vaultChip'); if (!chip) return;
   const state = checking ? 'checking' : who && !lost ? 'on' : session ? 'lost' : 'none';
-  const text = state === 'on' ? who.name + ' · ' + classOf(who) : state === 'checking' ? '로그인 확인 중…' : state === 'lost' ? (lost === 'login' ? '다시 로그인' : '인터넷 연결 확인') : '로그인 안 함';
+  const text = state === 'on' ? who.name + ' · ' + classOf(who) : state === 'checking' ? '로그인 확인 중…' : state === 'lost' ? '인터넷 연결 확인' : '로그인 안 함';
   chip.hidden = false; chip.dataset.state = state;
   const label = chip.querySelector('.vault-chip-text'); if (label.textContent !== text) label.textContent = text;
-  chip.title = state === 'on' ? '비밀번호 변경, 로그아웃' : state === 'lost' ? (lost === 'login' ? '로그인 화면을 엽니다. 입력한 내용은 유지됩니다.' : '누르면 다시 확인합니다.') : state === 'none' ? '로그인 화면을 엽니다.' : '';
+  chip.title = state === 'on' ? '핀번호 바꾸기, 로그아웃' : state === 'lost' ? '누르면 다시 확인합니다.' : state === 'none' ? '로그인 화면을 엽니다.' : '';
 }
 function setLost(v) { if (lost === v) return; lost = v; chipState(); }
 function applyLock() {
@@ -9227,45 +9172,14 @@ function selectProject(id) {
 }
 
 /* ---------- 로그인 ---------- */
-const norm = v => String(v ?? '').normalize('NFC').trim();
-// 비밀번호는 영어 소문자와 숫자로 맞춘다. 한글 상태에서 쳐도 같은 자리의 영어로 친 것과 같다.
-// 특수문자는 그대로 쓴다. 휴대폰 자판이 모양을 바꾸어 넣는 따옴표·줄표·원화 기호는 PC 자판의 글자로 맞춘다.
-const PLAIN = {'‘': "'", '’': "'", '“': '"', '”': '"', '–': '-', '—': '--', '…': '...', '₩': '\\'};
-const keys = pw => window.HangulKeys.typed(norm(pw)).replace(/[‘’“”–—…₩]/g, c => PLAIN[c]).replace(/\s+/g, '').toLowerCase();
-// 비밀번호는 그대로 보내지 않고, 되돌릴 수 없는 값으로 바꿔 보낸다(PBKDF2-SHA256). 웹 앱의 stretch_와 같은 계산이다.
-async function spin(id, text) {
-  const subtle = window.crypto?.subtle; if (!subtle) throw new Error('이 브라우저에서는 로그인할 수 없습니다. 크롬이나 엣지로 열어 주세요.');
-  const key = await subtle.importKey('raw', encoder.encode(text), 'PBKDF2', false, ['deriveBits']);
-  const bits = await subtle.deriveBits({name: 'PBKDF2', hash: 'SHA-256', salt: encoder.encode(SALT + norm(id)), iterations: SPIN}, key, 256);
-  return Array.from(new Uint8Array(bits), b => b.toString(16).padStart(2, '0')).join('');
-}
-// 새로 정하는 비밀번호
-async function fresh(id, pw) { const text = keys(pw); if (!text) throw new Error('비밀번호를 입력해 주세요.'); return spin(id, text); }
-// 지금 비밀번호. 예전에 한글이나 대문자로 정해 둔 것도 그대로 쓸 수 있게, 그때 방식으로 계산한 값(alt)을 함께 보낸다.
-async function proofs(id, pw) {
-  const text = keys(pw), raw = norm(pw); if (!raw) throw new Error('비밀번호를 입력해 주세요.');
-  const old = [...new Set([raw, window.HangulKeys.hangul(/[a-z]/.test(raw) ? raw : raw.toLowerCase())])].filter(t => t !== text), [proof, ...alt] = await Promise.all([text || raw, ...old].map(t => spin(id, t)));
-  return alt.length ? {proof, alt} : {proof};
-}
-async function ask1(body, timeout = 60000) { const d = await post(body, timeout); if (!d.ok) throw trouble(d, body.action); return d; }
+async function ask1(action, timeout = 60000) { const d = await call(action, {}, timeout); if (!d.ok) throw trouble(d, action); return d; }
 // 로그인이 되면 이름·권한·자료 목록이 한꺼번에 온다.
-function enter(d, keep) {
-  session = {token: d.token, name: d.me.name, role: d.me.role, cohorts: d.me.cohorts, keep: keep === true}; kept.set(session);
-  if (d.device) { const all = Object.entries(read(LS.device, {})).filter(([k]) => k !== d.me.name).slice(-9); write(LS.device, Object.fromEntries([...all, [d.me.name, d.device]])); }   // 이 PC에서 로그인한 적이 있다는 표시(맨 뒤가 마지막에 쓴 아이디)
-  who = d.me; listing = d.items; lastCheck = Date.now(); lost = ''; checking = false; applyLock();
-}
+function enter(d) { session = {name: d.me.name, role: d.me.role, cohorts: d.me.cohorts}; who = d.me; listing = d.items; lastCheck = Date.now(); lost = ''; checking = false; applyLock(); }
 // 쓰는 동안 관리자가 맡은 학년을 바꿨으면 바로 따른다.
 function meet(me) {
   if (!who || me.name !== who.name || JSON.stringify(me) === JSON.stringify(who)) return;
-  who = me; session.role = me.role; session.cohorts = me.cohorts; kept.renew(session); applyLock();
+  who = me; session.role = me.role; session.cohorts = me.cohorts; applyLock();
 }
-async function signIn(id, pw, keep) {
-  id = norm(id); const d = await ask1({action: 'login', id, ...await proofs(id, pw), device: read(LS.device, {})[id] || '', keep: keep === true});
-  if (d.first) return {first: true, token: d.token, name: d.name};
-  enter(d, keep); return {first: false, name: d.me.name};
-}
-async function firstPassword(token, id, pw, keep) { enter(await ask1({action: 'password.first', token, next: await fresh(id, pw), k: 2, keep: keep === true}), keep); }
-async function changePassword(cur, next) { await api('password', {...await proofs(session.name, cur), next: await fresh(session.name, next), k: 2}); }
 const tell = () => window.dispatchEvent(new Event('vault:state'));
 // 로그인한 뒤: 연 자료가 없으면 저장된 자료를 바로 불러온다. 연 자료가 있으면(PC 파일 등) 알리기만 한다.
 async function begin() {
@@ -9273,35 +9187,33 @@ async function begin() {
   try { await manager.engine(); await compute(); render(); } finally { starting = false; tell(); }
   if (!host.catalog().projects.length && table.some(r => r.pull && !graduated(r.cohort))) return load(true);
 }
-// 프로그램을 열었을 때: 로그인해 두었으면 비밀번호를 묻지 않고 이어서 쓴다.
+// 프로그램을 열었을 때: 공통 로그인이 끝나기를 기다렸다가 저장된 자료를 이어서 불러온다.
 async function resume() {
   checking = starting = true; lost = ''; chipState(); tell();
-  try { opening = ask1({action: 'me', token: session.token}); enter(await opening, session.keep); }
-  catch (e) {
+  let user = null;
+  try {
+    if (!window.BomunReady) throw new Error('로그인 화면을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.');
+    user = await window.BomunReady; opening = ask1('me'); enter(await opening);
+  } catch (e) {
     checking = starting = false;
-    if (e.code === 'login') { kept.drop(session); session = null; lost = ''; applyLock(); window.NxLogin.show(e.message); return; }
+    if (e.code === 'noduty') { session = null; applyLock(); window.NxLogin.noduty(user.name, resume); return; }
     // 인터넷이 끊겼거나 드라이브가 잠시 안 될 때는 로그인을 풀지 않고, 다시 해 볼 수 있게 한다.
-    lost = 'net'; applyLock(); window.NxLogin.offline(e.message, resume); return;
+    session = user ? session || {name: user.name, role: '', cohorts: []} : null; lost = user ? 'net' : ''; applyLock();
+    if (window.BomunLogin) window.NxLogin.offline(e.message, resume); else window.NxLogin.show(); return;
   }
   finally { opening = null; }
   window.NxLogin.hide(); begin().catch(fail);
 }
-let bye = false;
-function logout(sure = false) {
-  const unsaved = window.FileSession.state().dirty || host.pendingInputs().length > 0 || window.ModalDraft?.changed?.() === true;
-  if (!sure && !confirm(unsaved ? '저장하지 않은 내용이 있습니다. 로그아웃하면 사라집니다.\n그래도 로그아웃할까요?' : '로그아웃하면 다음에 비밀번호를 다시 입력해야 합니다.\n로그아웃할까요?')) return false;
-  kept.clear(); session = null;
-  bye = true; window.removeEventListener('beforeunload', leaving); location.reload(); return true;                                    // 위에서 이미 물었으므로 창을 떠날 때 또 묻지 않는다.
-}
+// 로그인하지 않고 PC 파일을 열 때
+function offlineWork() { checking = starting = false; applyLock(); tell(); }
 async function ensureOnline() {
   if (opening) await opening.catch(() => {});
   if (who) return;
   if (!session) throw new Error('먼저 로그인해 주세요.');
-  try { enter(await ask1({action: 'me', token: session.token}), session.keep); }
-  catch (e) { if (e.code !== 'login') throw e; Progress.hold(); try { await window.NxLogin.again(e.message); } finally { Progress.release(); } }
+  enter(await ask1('me'));
 }
-async function refresh(full, options) {
-  listing = (await api('list', {}, options)).items; lastCheck = Date.now();
+async function refresh(full) {
+  listing = (await api('list')).items; lastCheck = Date.now();
   await compute(full === true);
   return '';
 }
@@ -9675,7 +9587,7 @@ async function open() {
 // 위쪽 이름표를 눌렀을 때
 function chipClick() {
   if (busy || checking) return;
-  if (!session) window.NxLogin.show(); else if (lost === 'login') window.NxLogin.again('').then(() => run('확인', refresh)).catch(() => {}); else if (lost || !who) run('확인', async () => { await ensureOnline(); return refresh(); }); else window.NxAccount.menu($('vaultChip'));
+  if (!session) window.NxLogin.show(); else if (lost || !who) run('확인', async () => { await ensureOnline(); return refresh(); }); else window.NxAccount.menu($('vaultChip'));
 }
 function mount() {
   const dlg = $('vaultDialog');
@@ -9705,194 +9617,68 @@ function mount() {
   window.addEventListener('filesession:opened', () => { mem.clear(); bases.clear(); });
   window.addEventListener('manager:project', () => { applyLock(); computeLater(); });
   // 창으로 돌아왔을 때 가끔 새 내용이 있는지 확인한다(자동으로 불러오지는 않는다).
-  window.addEventListener('focus', () => { if (who && !busy && !lost && Date.now() - lastCheck > 90000) refresh(false, {quiet: true}).catch(() => {}); });
-  if (session) resume().catch(fail);
-  else if ($('nxLogin').hidden) { kept.clear(); window.NxLogin.show(); }   // 남아 있던 표시를 읽을 수 없으면 로그인부터
+  window.addEventListener('focus', () => { if (who && !busy && !lost && Date.now() - lastCheck > 90000) refresh(false).catch(() => {}); });
+  resume().catch(fail);
 }
 window.Vault = Object.freeze({
   open, save, load, viewers, viewer, takesFiles: () => !!session, connected: () => !!who, role, admin, state: () => ({who, table, busy, lost, past, starting}),
   progress: () => ({active: Progress.active(), visible: Progress.visible(), steps: Progress.steps()}),
-  signIn, firstPassword, changePassword, begin, logout, bye: () => bye, fresh, proofs, keys, norm, api, name: () => session?.name || '', keep: () => session?.keep === true, schoolYear, graduated,
+  resume, offlineWork, api, name: () => session?.name || '', schoolYear, graduated,
   cohorts: () => [...new Set(listing.map(i => i.cohort))]
 });
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 })();
 </script>
 <script id="nx-login">
-/* 로그인 화면과 아이디 관리
-   - 로그인하기 전에는 화면 전체를 가린다. ‘이 컴퓨터에서 계속 로그인’을 켜 두면 다음부터는 로그인 화면 없이 바로 열린다.
-   - 비밀번호는 영어, 숫자, 특수문자로 정한다. 한글 상태에서 쳐도 같은 자리의 영어로 들어간다. 비밀번호는 어디에도 저장하지 않는다.
-   - 학년 담당은 관리자가 만들어 준 번호를 그대로 쓴다. 관리자가 임시 비밀번호로 들어오면 새 비밀번호를 정해야 쓸 수 있다.
-   - 아이디 관리와 관리자 넘기기는 관리자에게만 보인다. 감춰도 웹 앱이 요청마다 한 번 더 확인한다. */
+/* 공통 로그인과 학년 담당
+   - 로그인 화면, 핀번호, 로그인 유지는 모든 웹앱이 함께 쓰는 공통 로그인(bomunhs.github.io/account/login.js)이 맡는다.
+   - 공통 로그인의 관리자는 여기서도 관리자다. 다른 선생님은 여기서 정한 ‘맡은 학년’만 본다.
+   - 학년 담당 화면은 관리자에게만 보인다. 감춰도 서버가 요청마다 한 번 더 확인한다. */
 (() => {
 'use strict';
 const $ = id => document.getElementById(id);
 const el = (tag, text, cls) => { const n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; };
 const btn = (text, cls, run) => { const b = el('button', text, cls); b.type = 'button'; if (run) b.addEventListener('click', run); return b; };
-const V = () => window.Vault, notice = (text, bad) => window.ManagerHost?.notice?.(text, !!bad);
-const layer = $('nxLogin'), home = $('nxLoginForm');
+const V = () => window.Vault, BL = () => window.BomunLogin, notice = (text, bad) => window.ManagerHost?.notice?.(text, !!bad);
+const layer = $('nxLogin'), HOME = 'https://bomunhs.github.io/account/';
 // 창이 맨 앞에 떠 있으면 그 창 안에 띄운다(밖에 띄우면 눌리지 않는다).
 const front = () => [...document.querySelectorAll('dialog:modal')].at(-1) || document.body;
 
-/* ---------- 칸 ---------- */
-// 비밀번호 칸은 글자를 가린 보통 칸이다. 브라우저의 비밀번호 칸을 쓰면 ‘비밀번호를 저장할까요?’ 같은 창이 떠서 여럿이 쓰는 컴퓨터에 비밀번호가 남을 수 있다.
-function hideable(input, eye) {
-  eye.addEventListener('click', () => { const hidden = input.classList.toggle('lg-pw'); eye.textContent = hidden ? '보기' : '가리기'; input.focus(); });
-  for (const name of ['copy', 'cut']) input.addEventListener(name, e => { if (input.classList.contains('lg-pw')) e.preventDefault(); });
-}
-// 한글 상태에서 치고 있으면 알려 준다. 칸의 글자는 바꾸지 않는다(치는 중에 바꾸면 글자가 꼬인다).
-function tellHangul(input, line, eye) {
-  const draw = () => {
-    const on = /[ㄱ-ㅎㅏ-ㅣ가-힣]/.test(input.value); line.hidden = !on; if (!on) return;
-    line.textContent = input.classList.contains('lg-pw') ? '한글로 입력 중입니다. 그대로 입력해도 같은 자리의 영어로 바뀝니다.' : '한글로 치고 있습니다. 영어로는 ‘' + V().keys(input.value) + '’입니다.';
-  };
-  input.addEventListener('input', draw); eye?.addEventListener('click', draw); return draw;
-}
-let serial = 0;
-function field(label, {secret = false, value = '', hint = '', max = 60} = {}) {
-  const wrap = el('div', null, 'lg-field'), l = el('label', label), box = el('div', null, 'lg-in'), input = el('input');
-  input.type = 'text'; input.id = 'lgf' + (++serial); l.htmlFor = input.id; input.value = value; input.placeholder = hint; input.maxLength = max;
-  input.autocomplete = 'off'; input.spellcheck = false; input.setAttribute('autocapitalize', 'off');
-  box.append(input); wrap.append(l, box);
-  if (secret) { input.classList.add('lg-pw'); const eye = btn('보기', 'lg-eye'), line = el('p', '', 'lg-ime'); line.hidden = true; eye.tabIndex = -1; hideable(input, eye); tellHangul(input, line, eye); box.append(eye); wrap.append(line); }
-  return {wrap, input, box};
-}
-/* 새 비밀번호를 정할 때의 규칙. 괜찮으면 빈 글자를 돌려준다. boss: 관리자(모든 학년의 성적을 보므로 더 길게 정한다) */
-const LINES = ['01234567890', 'abcdefghijklmnopqrstuvwxyz', 'qwertyuiop', 'asdfghjkl', 'zxcvbnm'].flatMap(t => [t, [...t].reverse().join('')]);
-const OFTEN = new Set(['1004', '2580', '0852', '7942', '1357', '2468', '3579', '1379', '1472', '3690']);
-const EASY = ['qwerty', 'qwer', 'asdf', 'zxcv', 'password', 'passw0rd', 'iloveyou', 'admin', '1q2w3e4r', 'q1w2e3r4', '1q2w3e', 'qlalfqjsgh', 'qhansrh', 'bomun', 'teacher', 'school'];   // qlalfqjsgh: 비밀번호, qhansrh: 보문고
-function easy(p) {
-  return LINES.some(t => t.includes(p)) || /^(.)\1*$/.test(p) || /^(..+?)\1+$/.test(p) || /^(\d)\1(\d)\2$/.test(p) || /^(19[4-9]\d|20[0-3]\d)$/.test(p) || OFTEN.has(p);
-}
-function weak(pw, {boss = false, id = '', old = ''} = {}) {
-  const p = V().keys(pw), name = V().keys(id).replace(/[^a-z0-9]/g, ''), plain = name.replace(/\d+$/, '') || name;
-  if (!p) return '새 비밀번호를 입력해 주세요.';
-  const odd = [...new Set(p)].filter(c => c < '!' || c > '~').join(' ');   // 영어 자판으로 칠 수 없는 글자
-  if (odd) return '비밀번호에 사용할 수 없는 글자가 있습니다(' + odd + '). 영어, 숫자, !@# 같은 특수문자로 정해 주세요.';
-  if (p.length < (boss ? 8 : 4)) return boss ? '관리자 비밀번호는 8자 이상으로 정해 주세요.' : '4자리 이상으로 정해 주세요.';
-  if (boss && !(/[a-z]/.test(p) && /\d/.test(p))) return '관리자 비밀번호는 영어와 숫자를 모두 포함해야 합니다.';
-  if (plain.length > 2 && p.includes(plain)) return '비밀번호에 성함을 사용하지 말아 주세요. 다른 사람이 알아내기 쉽습니다.';
-  if (old && p === V().keys(old)) return '방금 로그인한 비밀번호와 다르게 정해 주세요.';
-  const rest = EASY.reduce((t, w) => t.split(w).join(''), p).replace(/(?:0123|1234|2345|3456|4567|5678|6789|7890|9876|8765|7654|6543|5432|4321|3210|0000|1111)\d*/g, '');
-  if (easy(p) || rest.length < (boss ? 3 : 1) || boss && new Set(p).size < 4) return boss ? '알아내기 쉬운 비밀번호입니다. 다르게 정해 주세요.' : '알아내기 쉬운 비밀번호입니다. 1234, 0000, 출생 연도 같은 번호는 사용할 수 없습니다.';
-  return '';
-}
-const RULE = {boss: '영어와 숫자를 섞어 8자 이상으로 정합니다. !@# 같은 특수문자도 사용할 수 있습니다.', grade: '숫자 4자리 이상이면 됩니다. 영어나 특수문자를 섞어도 됩니다.'};
-function pairError(a, b, how) {
-  const bad = weak(a.value, how); if (bad) { a.focus(); return bad; }
-  if (V().keys(a.value) !== V().keys(b.value)) { b.focus(); b.select(); return '두 칸에 입력한 비밀번호가 서로 다릅니다.'; }
-  return '';
-}
-
-/* ---------- 로그인 화면 ---------- */
-let waiting = null;      // 쓰던 중에 다시 로그인하는 경우 {promise, resolve, reject}
+/* ---------- 로그인하지 못했을 때의 안내 ---------- */
 let working = false;
-const ASK = '비밀번호를 모르시면 교육연구부에 문의해 주세요.';
-// ‘이 컴퓨터에서 계속 로그인’의 체크를 뺐으면 이 컴퓨터에서는 다음에도 빼 둔다(교실 컴퓨터).
-const keepBox = $('nxLoginKeep'), KEEP = 'gradeVault.keep.v1';
-function rememberKeep(on) { try { if (on) localStorage.removeItem(KEEP); else localStorage.setItem(KEEP, 'false'); } catch { /* 저장하지 못하면 다음에 다시 고른다. */ } }
-const lastName = () => { try { return Object.keys(JSON.parse(localStorage.getItem('gradeVault.device.v1') || '{}')).pop() || ''; } catch { return ''; } };
-const errorOf = form => form.querySelector('.lg-err');
-function say(form, text) { const n = errorOf(form); n.textContent = text || ''; n.hidden = !text; }
-// 화면에 카드를 하나만 둔다.
-function card(form) { for (const n of [...layer.children]) if (n !== form && n !== home) n.remove(); home.hidden = form !== home; if (form !== home) layer.append(form); }
-async function submit(form, go, label, job) {
-  if (working) return; working = true; say(form, ''); const text = go.textContent; go.disabled = true; go.textContent = label;
-  try { await job(); }
-  catch (e) { say(form, e.message || String(e)); return false; }
-  finally { working = false; go.disabled = false; go.textContent = text; }
-  return true;
-}
-function open(over) {
-  const box = over ? front() : document.body; if (layer.parentElement !== box || box.lastElementChild !== layer) box.append(layer);
-  layer.hidden = false; document.documentElement.classList.toggle('lg-on', !over);
-}
-function close() {
-  layer.hidden = true; document.documentElement.classList.remove('lg-on'); if (layer.parentElement !== document.body) document.body.append(layer);
-  const pw = $('nxLoginPw'); pw.value = ''; pw.classList.add('lg-pw'); $('nxLoginEye').textContent = '보기'; $('nxLoginIme').hidden = true; card(home);
-}
-function finish() {
-  close();
-  if (waiting) { const w = waiting; waiting = null; w.resolve(); return; }
-  Promise.resolve(V().begin()).catch(e => notice(e.message || String(e), true));
-}
-function show(message = '') {
-  const id = $('nxLoginId'); if (!id.value.trim()) id.value = lastName();
-  card(home); open(false); say(home, message); focusHome();
-}
-const focusHome = () => { const id = $('nxLoginId'), pw = $('nxLoginPw'); (id.value.trim() ? pw : id).focus(); };
-async function signIn() {
-  const id = $('nxLoginId'), pw = $('nxLoginPw');
-  if (!id.value.trim()) { say(home, '아이디를 입력해 주세요. 선생님 성함이 아이디입니다.'); id.focus(); return; }
-  if (!pw.value.trim()) { say(home, '비밀번호를 입력해 주세요.'); pw.focus(); return; }
-  const typed = pw.value, keep = keepBox.checked; let r = null;
-  if (await submit(home, $('nxLoginGo'), '확인 중…', async () => { r = await V().signIn(id.value, typed, keep); }) === false) { pw.focus(); pw.select(); return; }
-  if (r) rememberKeep(keep);
-  if (r?.first) first(r, typed, keep); else if (r) finish();
-}
-// 관리자가 임시 비밀번호로 들어왔거나, 관리자를 넘겨받고 처음 들어왔을 때
-function first(r, temp, keep) {
-  const form = el('form', null, 'lg-card'), a = field('새 비밀번호', {secret: true}), b = field('한 번 더 입력', {secret: true}), err = el('p', '', 'lg-err'), go = el('button', '비밀번호 정하기', 'primary');
-  err.hidden = true; err.setAttribute('role', 'alert'); go.type = 'submit'; form.id = 'nxFirstForm'; form.autocomplete = 'off';
-  form.append(el('h1', '관리자 비밀번호 정하기'), el('p', '방금 입력한 비밀번호는 한 번만 사용할 수 있습니다. 앞으로 사용할 관리자 비밀번호를 정해 주세요.', 'lg-lead'), a.wrap, b.wrap, el('p', RULE.boss + ' 다른 곳에서 사용하는 비밀번호는 사용하지 마세요.', 'lg-rule'), err, go);
-  form.addEventListener('submit', async e => {
-    e.preventDefault(); const bad = pairError(a.input, b.input, {boss: true, id: r.name, old: temp}); if (bad) { say(form, bad); return; }
-    let lateBy = false;
-    const ok = await submit(form, go, '정하는 중…', async () => { try { await V().firstPassword(r.token, r.name, a.input.value, keep); } catch (x) { if (x.code === 'login') lateBy = true; throw x; } });
-    if (ok) { finish(); return; }
-    if (!lateBy) return; const late = '시간이 오래 지났습니다. 방금 쓴 비밀번호로 다시 로그인해 주세요.'; if (waiting) askAgain(late); else show(late);
-  });
-  card(form); a.input.focus();
-}
-// 쓰던 중에 로그인이 풀렸을 때. 화면에 있던 것은 그대로 두고 비밀번호만 다시 받는다.
-function again(message) {
-  if (waiting) return waiting.promise;
-  waiting = {}; waiting.promise = new Promise((resolve, reject) => { waiting.resolve = resolve; waiting.reject = reject; });
-  askAgain(message); return waiting.promise;
-}
-function askAgain(message) {
-  const name = V().name(), form = el('form', null, 'lg-card'), pw = field('비밀번호', {secret: true}), err = el('p', '', 'lg-err'), go = el('button', '로그인', 'primary'), foot = el('p', null, 'lg-foot');
-  err.hidden = true; err.setAttribute('role', 'alert'); go.type = 'submit'; form.id = 'nxAgainForm'; form.autocomplete = 'off';
-  const who = el('div', null, 'lg-who'); who.append(el('span', '아이디'), el('strong', name));
-  foot.append(ASK, el('br'), btn('로그인하지 않고 돌아가기', 'lg-link', () => { if (working) return; const w = waiting; waiting = null; close(); w.reject(Object.assign(new Error('로그인하지 않았습니다. 입력한 내용은 유지됩니다.'), {code: 'login'})); }), el('br'), btn('다른 아이디로 로그인', 'lg-link', () => { if (!working) V().logout(); }));
-  form.append(el('h1', '다시 로그인해 주세요'), el('p', (message || '로그인이 풀려 다시 로그인해야 합니다.') + ' 화면에 있던 내용은 유지됩니다.', 'lg-lead'), who, pw.wrap, err, go, foot);
-  form.addEventListener('submit', async e => {
-    e.preventDefault(); if (!pw.input.value.trim()) { say(form, '비밀번호를 입력해 주세요.'); pw.input.focus(); return; }
-    const typed = pw.input.value, keep = V().keep(); let r = null;
-    if (await submit(form, go, '확인 중…', async () => { r = await V().signIn(name, typed, keep); }) === false) { pw.input.focus(); pw.input.select(); return; }
-    if (r?.first) first(r, typed, keep); else if (r) finish();
-  });
-  open(true); card(form); pw.input.focus();
-}
-// 로그인해 두었는데 프로그램을 열 때 드라이브에 연결되지 않은 경우. 로그인은 그대로 두고 다시 해 보게 한다.
-function offline(message, retry) {
-  const now = $('nxOfflineForm'); if (now && !layer.hidden) { say(now, message); return; }
-  const form = el('form', null, 'lg-card'), err = el('p', '', 'lg-err'), go = el('button', '다시 연결', 'primary'), foot = el('p', null, 'lg-foot');
-  err.setAttribute('role', 'alert'); go.type = 'submit'; form.id = 'nxOfflineForm'; form.autocomplete = 'off';
-  foot.append(btn('연결하지 않고 PC 파일 열기', 'lg-link', openFile), el('br'), btn('다른 아이디로 로그인', 'lg-link', () => { if (!working) V().logout(); }));
-  form.append(el('h1', '드라이브에 연결하지 못했습니다'), el('p', V().name() + ' 선생님의 로그인은 유지되고 있습니다. 잠시 후 아래 버튼을 눌러 다시 연결해 주세요.', 'lg-lead'), err, go, foot);
-  form.addEventListener('submit', e => { e.preventDefault(); submit(form, go, '연결하는 중…', retry); });
-  open(false); card(form); say(form, message); go.focus();
-}
+function close() { layer.hidden = true; layer.replaceChildren(); document.documentElement.classList.remove('lg-on'); }
 function openFile() {
-  if (working) return; close();
+  if (working) return; close(); V().offlineWork();
   try { window.FileSession.openPicker({local: true}); } catch (e) { notice(e.message || String(e), true); }
 }
-// 가려진 뒤쪽으로 초점이 넘어가지 않게 한다.
-function ring(box, e) {
-  if (e.key !== 'Tab') return;
-  const all = [...box.querySelectorAll('input,button,select,textarea')].filter(n => !n.disabled && n.tabIndex >= 0 && n.checkVisibility()); if (!all.length) return;
-  const at = all.indexOf(document.activeElement), last = all.length - 1; if (at > 0 && at < last || at === 0 && !e.shiftKey && last > 0 || at === last && e.shiftKey && last > 0) return;   // 가운데에서는 원래대로 움직인다
-  e.preventDefault(); e.stopPropagation(); all[at < 0 ? 0 : e.shiftKey ? last : 0].focus();
+// 로그인 화면을 띄우고, 로그인하면 저장된 자료를 이어서 불러온다.
+function show() {
+  close(); if (!BL()) { stop({title: '로그인 화면을 열지 못했습니다', text: '인터넷 연결을 확인하고 다시 눌러 주세요.', go: '다시 열기', run: () => { location.reload(); return new Promise(() => {}); }}); return; }
+  window.BomunReady = BL().start('grade-manager', {links: window.BomunLinks}); V().resume();
 }
-// 로그인 화면이 떠 있는 동안에는 뒤쪽 화면의 단축키(저장·되돌리기)가 눌리지 않게 한다. 글자 입력과 Enter는 그대로 된다.
-window.addEventListener('keydown', e => {
-  if (layer.hidden) return;
-  if (e.key === 'Escape') e.preventDefault(); else ring(layer, e);
-  e.stopImmediatePropagation();
-}, true);
+function stop({title, text, error = '', go, run, file = true}) {
+  const form = el('form', null, 'lg-card'), err = el('p', error, 'lg-err'), ok = el('button', go, 'primary'), foot = el('p', null, 'lg-foot');
+  form.id = 'nxStopForm'; form.autocomplete = 'off'; err.hidden = !error; err.setAttribute('role', 'alert'); ok.type = 'submit';
+  if (file) foot.append(btn('로그인하지 않고 PC 파일 열기', 'lg-link', openFile));
+  if (BL()) foot.append(...(file ? [el('br')] : []), btn('다른 아이디로 로그인', 'lg-link', () => { if (!working) BL().logout(); }));
+  form.append(el('h1', title), el('p', text, 'lg-lead'), err, ok, foot);
+  form.addEventListener('submit', async e => {
+    e.preventDefault(); if (working) return; working = true; err.hidden = true; ok.disabled = true; ok.textContent = '확인하는 중…';
+    try { await run(); } catch (x) { err.textContent = x.message || String(x); err.hidden = false; } finally { working = false; ok.disabled = false; ok.textContent = go; }
+  });
+  layer.replaceChildren(form); layer.hidden = false; document.documentElement.classList.add('lg-on'); ok.focus();
+}
+const offline = (message, retry) => stop({title: '드라이브에 연결하지 못했습니다', text: '로그인은 유지되고 있습니다. 잠시 뒤 아래 버튼을 눌러 다시 연결해 주세요.', error: message, go: '다시 연결', run: retry});
+const noduty = (name, retry) => stop({title: '맡은 학년이 정해지지 않았습니다', text: name + ' 선생님이 맡은 학년이 아직 정해지지 않았습니다. 교육연구부에서 정한 뒤 아래 버튼을 눌러 주세요.', go: '다시 확인', run: retry, file: false});
 
 /* ---------- 작은 창 ---------- */
+function ring(box, e) {
+  if (e.key !== 'Tab') return;
+  const all = [...box.querySelectorAll('input,button,select,textarea,a[href]')].filter(n => !n.disabled && n.tabIndex >= 0 && n.checkVisibility()); if (!all.length) return;
+  const at = all.indexOf(document.activeElement), last = all.length - 1; if (at > 0 && at < last || at === 0 && !e.shiftKey && last > 0 || at === last && e.shiftKey && last > 0) return;
+  e.preventDefault(); e.stopPropagation(); all[at < 0 ? 0 : e.shiftKey ? last : 0].focus();
+}
+window.addEventListener('keydown', e => { if (layer.hidden) return; ring(layer, e); if (e.ctrlKey || e.metaKey) e.stopImmediatePropagation(); }, true);
 function pop({title, body = [], ok = '확인', cancel = '취소', run = null, left = [], wide = false, id = ''}) {
   return new Promise(resolve => {
     const back = el('div', null, 'nx-ask-back'), box = el('form', null, 'nx-ask ac-box' + (wide ? ' ac-wide' : '')), err = el('p', '', 'lg-err'), bar = el('div', null, 'nx-ask-actions');
@@ -9912,164 +9698,54 @@ function pop({title, body = [], ok = '확인', cancel = '취소', run = null, le
     window.addEventListener('keydown', onKey, true); front().append(back); (box.querySelector('input:not([type=checkbox])') || yes).focus();
   });
 }
-const para = (text, cls) => el('p', text, cls);
 function rows(list) { const box = el('div', null, 'nx-rows ac-rows'); for (const [a, b] of list) { const r = el('div', null, 'nx-row'); r.append(el('span', a), el('strong', b)); box.append(r); } return box; }
-async function copy(text) {
-  try { await navigator.clipboard.writeText(text); return true; } catch { /* 아래 방법으로 한 번 더 */ }
-  const t = el('textarea'); t.value = text; t.style.cssText = 'position:fixed;left:-9999px;top:0'; front().append(t); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch { ok = false; } t.remove(); return ok;
-}
 
-/* ---------- 위쪽 이름표를 눌렀을 때 ---------- */
-let shut = null;
-function menu(anchor) {
-  if (shut) { shut(); return; }
-  const box = el('div', null, 'ac-menu'), r = anchor.getBoundingClientRect(); box.setAttribute('role', 'menu');
-  for (const [text, run] of [['비밀번호 변경', password], ['로그아웃', () => V().logout()]]) { const b = btn(text, '', () => { shut?.(); run(); }); b.setAttribute('role', 'menuitem'); box.append(b); }
-  box.style.top = Math.round(r.bottom + 6) + 'px'; box.style.left = Math.round(Math.min(Math.max(8, r.left), innerWidth - 178)) + 'px'; front().append(box);
-  const out = e => { if (!box.contains(e.target) && !anchor.contains(e.target)) shut?.(); }, key = e => { if (e.key === 'Escape') { e.stopPropagation(); shut?.(); anchor.focus(); } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const all = [...box.children], at = all.indexOf(document.activeElement); all[(at + (e.key === 'ArrowDown' ? 1 : all.length - 1) + all.length) % all.length].focus(); } }, gone = () => shut?.();
-  document.addEventListener('pointerdown', out, true); document.addEventListener('keydown', key, true); window.addEventListener('resize', gone); window.addEventListener('scroll', gone, true);
-  shut = () => { box.remove(); document.removeEventListener('pointerdown', out, true); document.removeEventListener('keydown', key, true); window.removeEventListener('resize', gone); window.removeEventListener('scroll', gone, true); shut = null; };
-  box.firstChild.focus();
-}
-async function password() {
-  const now = field('현재 비밀번호', {secret: true}), a = field('새 비밀번호', {secret: true}), b = field('한 번 더 입력', {secret: true}), name = V().name(), boss = V().admin();
-  const done = await pop({title: '비밀번호 변경', id: 'acPassword', ok: '변경', body: [now.wrap, a.wrap, b.wrap, para(RULE[boss ? 'boss' : 'grade'], 'lg-rule'),
-    para('다른 곳에서 사용하는 비밀번호는 사용하지 마세요. 새로 정한 비밀번호는 ' + (boss ? '아무도' : '관리자도') + ' 볼 수 없습니다. 변경하면 다른 컴퓨터에서는 다시 로그인해야 합니다.', 'lg-rule ac-more')], run: async () => {
-    if (!now.input.value.trim()) { now.input.focus(); throw new Error('현재 비밀번호를 입력해 주세요.'); }
-    const bad = pairError(a.input, b.input, {boss, id: name}); if (bad) throw new Error(bad);
-    if (V().keys(a.input.value) === V().keys(now.input.value)) throw new Error('현재 비밀번호와 다르게 정해 주세요.');
-    await V().changePassword(now.input.value, a.input.value); return true;
-  }});
-  if (done) notice('비밀번호를 변경했습니다. 다음부터 새 비밀번호로 로그인하세요.');
-}
-
-/* ---------- 아이디 관리(관리자) ---------- */
-const list = {users: null, loading: false, error: ''};
+/* ---------- 학년 담당(관리자) ---------- */
+const list = {people: null, duty: {}, loading: false, error: ''};
 let drawn = '';
-const two = n => String(n).padStart(2, '0');
-function when(at) {
-  if (!at) return '없음';
-  const d = new Date(at), now = new Date(), t = two(d.getHours()) + ':' + two(d.getMinutes());
-  return d.toDateString() === now.toDateString() ? '오늘 ' + t : (d.getFullYear() === now.getFullYear() ? '' : d.getFullYear() + '/') + (d.getMonth() + 1) + '/' + d.getDate() + ' ' + t;
-}
 const gradeText = c => { const g = V().schoolYear() - c + 1; return g > 3 ? '졸업' : g < 1 ? '다음 1학년' : g + '학년'; };
-const cohortsText = u => u.role === '관리' ? '모든 학년' : [...u.cohorts].sort((a, b) => b - a).map(c => c + ' 입학생' + (V().graduated(c) ? '(졸업)' : '')).join(', ');
-// 선생님께 드릴 번호: 숫자 네 자리를 아무거나 뽑는다. 1234처럼 맞히기 쉬운 번호는 건너뛴다.
-function pin() { for (;;) { const n = String(1000 + crypto.getRandomValues(new Uint32Array(1))[0] % 9000); if (!easy(n)) return n; } }
-function pinField() {
-  const f = field('비밀번호', {value: pin(), max: 20}), line = el('p', '', 'lg-ime'); f.input.inputMode = 'numeric'; f.input.classList.add('ac-pin'); line.hidden = true;
-  const other = btn('다른 번호', 'lg-eye', () => { f.input.value = pin(); draw(); f.input.focus(); }), draw = tellHangul(f.input, line);
-  f.box.append(other); f.wrap.append(line);
-  // 쓸 수 있는 번호인지 보고, 저장될 글자(영어 소문자·숫자)를 돌려준다.
-  f.take = id => { const p = V().keys(f.input.value), bad = p ? weak(p, {id}) : '비밀번호를 적거나 ‘다른 번호’를 눌러 주세요.'; if (bad) { f.input.focus(); throw new Error(bad); } return p; };
-  return f;
-}
-function message(id, pw, renewed) {
-  const url = /^https?:$/.test(location.protocol) ? location.origin + location.pathname.replace(/index\.html?$/, '') : '';
-  return ['성적자료 관리 프로그램 ' + (renewed ? '비밀번호를 새로' : '아이디를') + ' 보내 드립니다.', url ? '주소: ' + url : '', '아이디: ' + id, '비밀번호: ' + pw, url ? '사용 안내: ' + url.replace(/[^/]*$/, '') + 'guide.html#mock' : '',
-    '한 번 로그인하면 다음부터는 바로 열립니다. 교실처럼 여럿이 사용하는 컴퓨터에서는 ‘이 컴퓨터에서 계속 로그인’의 체크를 해제하고 로그인해 주세요.'].filter(Boolean).join('\n');
-}
-function given(user, pw, renewed) {
-  const text = message(user.id, pw, renewed);
-  return pop({title: user.id + ' 선생님' + (renewed ? '의 새 비밀번호를 만들었습니다' : ' 아이디를 만들었습니다'), id: 'acGiven', wide: true, ok: '메신저로 보낼 글 복사', cancel: '닫기',
-    body: [rows([['아이디', user.id], ['비밀번호', pw], ...(renewed ? [] : [['맡은 학년', cohortsText(user)]])]), para('비밀번호는 이 창을 닫으면 다시 볼 수 없습니다. 선생님이 비밀번호를 잊으면 목록의 ‘새 비밀번호’로 다시 만들어 주세요.')],
-    run: async () => { if (!await copy(text)) throw new Error('복사하지 못했습니다. 위의 내용을 직접 입력하여 보내 주세요.'); const b = document.querySelector('#acGiven .nx-ask-actions .primary'); setTimeout(() => { if (b) b.textContent = '복사했습니다'; }, 0); setTimeout(() => { if (b?.isConnected) b.textContent = '메신저로 보낼 글 복사'; }, 2500); }});
-}
+const cohortsText = cs => [...cs].sort((a, b) => b - a).map(c => c + ' 입학생 (' + gradeText(c) + ')').join(', ');
 function gradePicks(have = []) {
   const y = V().schoolYear(), all = [...new Set([...(new Date().getMonth() < 2 ? [y + 1] : []), y, y - 1, y - 2, ...have])].sort((a, b) => b - a), box = el('fieldset', null, 'ac-grades'), marks = [];
   box.append(el('legend', '맡은 학년'));
   for (const c of all) { const l = el('label'), i = el('input'); i.type = 'checkbox'; i.value = c; i.checked = have.includes(c); l.append(i, el('span', c + ' 입학생'), el('small', gradeText(c))); marks.push(i); box.append(l); }
-  return {box, get: () => { const v = marks.filter(i => i.checked).map(i => Number(i.value)); if (!v.length) throw new Error('맡은 학년을 하나 이상 선택하세요.'); return v; }};
-}
-function lines(list, cls) { const td = el('td', null, cls); list.forEach((t, i) => { if (i) td.append(el('br')); td.append(t); }); return td; }
-function last(u) { const td = el('td', when(u.last), 'm'); if (u.on && u.locked) td.append(el('br'), el('span', '비밀번호를 틀려 잠김', 'ac-lock')); return td; }
-const take = d => { if (d.users) { list.users = d.users; list.error = ''; } draw(true); return d; };
-async function make() {
-  const name = field('선생님 성함', {max: 20}), picks = gradePicks(), num = pinField(); let pw = '';
-  const user = await pop({title: '아이디 만들기', id: 'acMake', ok: '만들기', body: [name.wrap, picks.box, num.wrap, para('성함이 아이디가 됩니다. 비밀번호는 그대로 사용하거나 직접 입력하세요.', 'lg-rule'), para('맡은 학년의 명단을 보고 모의고사 성적을 입력할 수 있습니다. 내신 성적은 표시되지 않습니다.', 'lg-rule ac-more')], run: async () => {
-    const id = V().norm(name.input.value); if (!id) { name.input.focus(); throw new Error('선생님 성함을 입력해 주세요.'); }
-    const cohorts = picks.get(); pw = num.take(id);
-    return take(await V().api('user.add', {id, cohorts, proof: await V().fresh(id, pw), k: 2})).user;
-  }});
-  if (user) await given(user, pw, false);
+  return {box, get: () => marks.filter(i => i.checked).map(i => Number(i.value))};
 }
 async function edit(u) {
-  const picks = gradePicks(u.cohorts);
-  const what = await pop({title: u.id + ' 선생님 아이디 수정', id: 'acEdit', ok: '저장', body: [picks.box, para('사용 중지하면 로그인할 수 없습니다. 이 선생님이 저장한 성적은 유지됩니다.', 'lg-rule')], run: async () => { take(await V().api('user.set', {uid: u.uid, cohorts: picks.get()})); return 'saved'; }, left: [
-    ['사용 중지', async () => { take(await V().api('user.set', {uid: u.uid, on: false})); return 'off'; }]]});
-  if (what) notice(what === 'saved' ? u.id + ' 선생님이 맡은 학년을 변경했습니다.' : u.id + ' 선생님 아이디를 사용 중지했습니다. ‘다시 사용’을 누르면 다시 로그인할 수 있습니다.');
-}
-async function remove(u) {
-  if (await pop({title: u.id + ' 선생님 아이디를 삭제할까요?', id: 'acRemove', ok: '삭제', body: [para('목록에서 삭제됩니다. 이 선생님이 저장한 성적은 유지됩니다.')], run: async () => { take(await V().api('user.del', {uid: u.uid})); return true; }})) notice(u.id + ' 선생님 아이디를 삭제했습니다.');
-}
-async function renew(u) {
-  const num = pinField(); let pw = '';
-  const user = await pop({title: u.id + ' 선생님의 새 비밀번호', id: 'acTemp', ok: '만들기', body: [num.wrap, para('그대로 사용하거나 직접 입력하세요. 만들면 이전 비밀번호는 사용할 수 없고, 로그인해 둔 컴퓨터에서도 새 비밀번호로 다시 로그인해야 합니다.' + (u.locked ? ' 잠금도 함께 해제됩니다.' : ''), 'lg-rule')], run: async () => {
-    pw = num.take(u.id); return take(await V().api('user.temp', {uid: u.uid, proof: await V().fresh(u.id, pw), k: 2})).user;
+  const have = list.duty[u.id] || [], picks = gradePicks(have);
+  const done = await pop({title: u.name + ' 선생님이 맡은 학년', id: 'acDuty', ok: '저장', body: [picks.box, el('p', '맡은 학년의 명단을 보고 모의고사 성적을 입력할 수 있습니다. 내신 성적은 보이지 않습니다. 모두 해제하면 성적관리를 쓸 수 없습니다.', 'lg-rule')], run: async () => {
+    const cohorts = picks.get(); list.duty = (await V().api('staff.set', {uid: u.id, name: u.name, cohorts})).duty; draw(true); return cohorts.length ? 'set' : 'none';
   }});
-  if (user) await given(user, pw, true);
-}
-// 비밀번호를 여러 번 틀려 잠긴 것을 푼다. 비밀번호는 그대로다.
-async function unlock(u, b) {
-  b.disabled = true;
-  try { take(await V().api('user.unlock', {uid: u.uid})); notice(u.id + ' 선생님 아이디의 잠금을 해제했습니다. 비밀번호는 바뀌지 않았습니다. 선생님이 비밀번호를 모르면 ‘새 비밀번호’를 만들어 주세요.'); } catch (e) { b.disabled = false; notice(e.message || String(e), true); }
-}
-async function reuse(u, b) {
-  b.disabled = true;
-  try { take(await V().api('user.set', {uid: u.uid, on: true})); notice(u.id + ' 선생님 아이디를 다시 사용할 수 있습니다.'); } catch (e) { b.disabled = false; notice(e.message || String(e), true); }
-}
-async function handover() {
-  const able = (list.users || []).filter(u => u.role !== '관리' && u.on && !u.first && u.last);
-  if (!able.length) { await pop({title: '관리자 넘기기', id: 'acHand', cancel: '', body: [para('관리자를 넘길 수 있는 선생님이 없습니다. 새 담당 선생님의 아이디를 먼저 만들고, 그 선생님이 한 번 로그인한 뒤에 넘길 수 있습니다.')]}); return; }
-  if (window.FileSession?.state().dirty || window.ProjectHost?.pendingInputs().length) { await pop({title: '관리자 넘기기', id: 'acHand', cancel: '', body: [para('저장하지 않은 내용이 있습니다. 위쪽의 ‘저장’을 누른 뒤 다시 해 주세요.')]}); return; }
-  const wrap = el('div', null, 'lg-field'), l = el('label', '새 관리자'), box = el('div', null, 'lg-in'), pick = el('select'), pw = field('현재 비밀번호', {secret: true}); pick.id = 'acHandTo'; l.htmlFor = pick.id;
-  for (const u of able) { const o = el('option', u.id); o.value = u.uid; pick.append(o); } box.append(pick); wrap.append(l, box);
-  const name = await pop({title: '관리자 넘기기', id: 'acHand', ok: '넘기기', body: [wrap, pw.wrap, para('새 관리자가 모든 학년의 자료와 아이디를 관리합니다. 새 관리자는 다음에 로그인할 때 관리자 비밀번호를 새로 정합니다. 현재 아이디는 사용 중지되며, 새 관리자가 ‘다시 사용’으로 바꿀 수 있습니다.')], run: async () => {
-    if (!pw.input.value.trim()) { pw.input.focus(); throw new Error('현재 비밀번호를 입력해 주세요.'); }
-    return (await V().api('user.handover', {uid: pick.value, ...await V().proofs(V().name(), pw.input.value)})).name;
-  }});
-  if (!name) return;
-  await pop({title: '관리자를 넘겼습니다', id: 'acHanded', cancel: '', body: [para('이제 ' + name + ' 선생님이 관리자입니다. 확인을 누르면 로그아웃합니다.')]});
-  V().logout(true);
+  if (done) notice(done === 'set' ? u.name + ' 선생님이 맡은 학년을 저장했습니다.' : u.name + ' 선생님이 맡은 학년을 모두 해제했습니다.');
 }
 async function load() {
   if (list.loading) return; list.loading = true; draw();
-  try { list.users = (await V().api('users')).users; list.error = ''; } catch (e) { list.error = e.message || String(e); }
+  try { const [a, b] = await Promise.all([BL().ask({action: 'people', token: BL().token(), app: 'grade-manager'}), V().api('staff')]); list.people = a.people; list.duty = b.duty; list.error = ''; } catch (e) { list.error = e.message || String(e); }
   list.loading = false; draw(true);
 }
 function draw(force) {
   const box = $('nxSet-ids'); if (!box || box.hidden) return;
-  const sig = JSON.stringify([list, new Date().toDateString()]); if (!force && sig === drawn && box.children.length) return; drawn = sig;
-  const top = el('div', null, 'ac-top'), head = el('div'); head.append(el('h2', '아이디 관리'), el('p', '여기에 있는 선생님만 로그인할 수 있습니다. 관리자에게만 보이는 화면입니다.', 'nx-help'));
-  const add = btn('아이디 만들기', 'primary', make); add.id = 'acAdd'; add.disabled = !list.users; top.append(head, add);
+  const sig = JSON.stringify(list); if (!force && sig === drawn && box.children.length) return; drawn = sig;
+  const top = el('div', null, 'ac-top'), head = el('div'); head.append(el('h2', '학년 담당'), el('p', '모의고사 성적을 입력할 선생님이 맡은 학년을 정합니다. 관리자에게만 보이는 화면입니다.', 'nx-help')); top.append(head);
   const out = [top];
   if (list.error) { const p = el('p', list.error + ' ', 'lg-err'); p.append(btn('다시 하기', 'text-button', load)); out.push(p); }
-  if (!list.users) { if (!list.error) out.push(el('p', '아이디 목록을 불러오는 중…', 'nx-help')); box.replaceChildren(...out); return; }
+  if (!list.people) { if (!list.error) out.push(el('p', '선생님 목록을 불러오는 중…', 'nx-help')); box.replaceChildren(...out); return; }
   const wrap = el('div', null, 'ac-scroll'), t = el('table', null, 'ac-table'), hr = el('tr'), thead = el('thead'), body = el('tbody');
-  for (const h of ['선생님(아이디)', '할 수 있는 일', '맡은 학년', '마지막 로그인', '']) hr.append(el('th', h)); thead.append(hr);
-  for (const u of list.users) {
-    const r = el('tr'), name = el('td'), acts = el('td', null, 'ac-acts'), boss = u.role === '관리'; name.append(el('strong', u.id)); if (!u.on) r.className = 'off'; r.dataset.id = u.id;
-    if (boss) acts.append(btn('비밀번호 변경', 'ac-link', password));
-    else if (u.on) { if (u.locked) { const b = btn('잠금 풀기', 'ac-link', () => unlock(u, b)); acts.append(b); } acts.append(btn('수정', 'ac-link', () => edit(u)), btn('새 비밀번호', 'ac-link', () => renew(u))); }
-    else { const b = btn('다시 사용', 'ac-link', () => reuse(u, b)); acts.append(b, btn('삭제', 'ac-link', () => remove(u))); }
-    r.append(name, el('td', !u.on ? '사용 중지' : boss ? '관리자 · 모든 성적' : '모의고사 입력 · 명단 보기'), lines(cohortsText(u).split(', ')), last(u), acts); body.append(r);
+  for (const h of ['선생님', '할 수 있는 일', '맡은 학년', '']) hr.append(el('th', h)); thead.append(hr);
+  for (const u of list.people) {
+    const r = el('tr'), name = el('td'), acts = el('td', null, 'ac-acts'), have = list.duty[u.id] || []; name.append(el('strong', u.name)); r.dataset.id = u.name;
+    if (!u.admin) acts.append(btn(have.length ? '수정' : '학년 정하기', 'ac-link', () => edit(u)));
+    r.append(name, el('td', u.admin ? '관리자 · 모든 성적' : have.length ? '모의고사 입력 · 명단 보기' : '아직 쓸 수 없음'), el('td', u.admin ? '모든 학년' : have.length ? cohortsText(have) : '정하지 않음', u.admin || have.length ? '' : 'ac-none'), acts); body.append(r);
   }
-  t.append(thead, body); wrap.append(t); const foot = el('div', null, 'ac-foot'), hand = btn('관리자 넘기기', 'secondary', handover); hand.id = 'acHandOpen';
-  foot.append(el('span', '업무 담당자가 바뀌면 관리자를 다른 선생님 아이디로 넘길 수 있습니다.'), hand); out.push(wrap, foot); box.replaceChildren(...out);
+  t.append(thead, body); wrap.append(t);
+  const foot = el('div', null, 'ac-foot'), text = el('span', '여기에 없는 선생님은 교직원 명단에서 ‘성적관리’를 먼저 켜 주세요. 관리자와 핀번호도 교직원 명단에서 관리합니다.'), side = el('div', null, 'nx-actions'), go = el('a', '교직원 명단 열기', 'ac-open');
+  go.href = HOME; go.target = '_blank'; go.rel = 'noopener'; side.append(btn('목록 새로 고침', 'secondary', load), go); foot.append(text, side); out.push(wrap, foot); box.replaceChildren(...out);
 }
 
-/* ---------- 시작 ---------- */
-hideable($('nxLoginPw'), $('nxLoginEye')); tellHangul($('nxLoginPw'), $('nxLoginIme'), $('nxLoginEye'));
-$('nxLoginEye').tabIndex = -1;
-home.addEventListener('submit', e => { e.preventDefault(); signIn(); });
-$('nxLoginFile').addEventListener('click', openFile);
-window.NxPop = Object.freeze({pop});
-window.NxLogin = Object.freeze({show, hide: close, again, offline, open: () => !layer.hidden});
-window.NxAccount = Object.freeze({menu, password, open: load, render: () => draw(false), weak, pin, when});
-// 프로그램이 다 열리기 전에 ‘로그인’을 눌렀으면 이어서 처리한다.
-if (home.dataset.go && !layer.hidden) { delete home.dataset.go; setTimeout(signIn, 0); }
+window.NxPop = Object.freeze({pop, rows});
+window.NxLogin = Object.freeze({show, hide: close, offline, noduty, openFile, open: () => !layer.hidden});
+window.NxAccount = Object.freeze({menu: anchor => BL().menu(anchor), open: load, render: () => draw(false)});
 })();
-
 </script>
 <script id="nx-moved">
 /* 전출한 학생
@@ -10163,7 +9839,7 @@ function attach(inputId, anchorId, hint) {
     try {
       if (!window.Vault.takesFiles()) throw new Error('로그인해야 드라이브에서 가져올 수 있습니다.');
       const first = !loaded, items = first ? await load() : [...pick.options].map(o => ({name: o.value}));
-      if (!items.length) throw new Error('드라이브의 ‘성적자료 보관함 → 조회 프로그램’ 폴더가 비어 있습니다. 그 폴더에 조회 HTML을 올려 두세요.');
+      if (!items.length) throw new Error('드라이브의 ‘보문고 웹앱 → 성적자료 → 조회 프로그램’ 폴더가 비어 있습니다. 그 폴더에 조회 HTML을 올려 두세요.');
       if (first && items.length > 1 && !guessed) { manager.notice('조회 프로그램 ' + items.length + '개 중 사용할 파일을 선택하고 ‘드라이브에서 가져오기’를 한 번 더 누르세요.'); return; }
       const file = await window.Vault.viewer(pick.value || items[0].name);
       const dt = new DataTransfer(); dt.items.add(file); input.files = dt.files;
@@ -10233,7 +9909,7 @@ const EXACT = new Map(Object.entries({
   '같은 성적이어서 변경하지 않았습니다.': '이미 입력한 성적과 같아 변경된 내용이 없습니다.',
   '공식 성적표 PDF를 읽고 있습니다.': '성적표 PDF를 읽고 있습니다…',
   // 조회 파일 만들기(내신)
-  '현재 관리 자료의 내신을 확인하고 배포할 파일을 만듭니다.': '교사용 내신 조회 파일을 만듭니다.',
+  '현재 관리 자료의 내신을 확인하고 배포할 파일을 만듭니다.': '선생님들이 보는 내신 성적조회 화면에 성적을 올립니다.',
   '포함할 자료': '포함할 성적',
   '선택한 관리 자료의 전체 학년·학기·시험을 사용합니다.': '이 학년 자료에 있는 모든 내신 시험이 포함됩니다.',
   '화면에 반영한 현재 성적을 사용합니다.': '현재 화면의 성적으로 만듭니다.',
@@ -10590,7 +10266,7 @@ function renderHome() {
     }
     const ms = mockState(p), last = [...ms].reverse().find(m => m.pre || m.actual);
     stat('모의고사', last ? last.label : '성적 없음', last ? (last.actual ? '실채점까지 입력' : '가채점만 입력') : '입력한 성적이 없습니다', () => go('mock-exams'));
-    stat('조회 파일', '만들기', g ? '모의고사용' : '내신용 · 모의고사용', () => window.NxShell?.show('output'));
+    stat('성적조회', g ? '만들기' : '올리기', g ? '모의고사' : '내신 · 모의고사', () => window.NxShell?.show('output'));
     areas.append(el('h2', '진행 상황', 'nx-stats-title'), stats);
   }
   if (!g && shown.length) foot.append(btn(moreOpen ? '학년 자료 목록 닫기' : '학년 자료 목록·새로 만들기', 'text-button', () => { moreOpen = !moreOpen; renderHome(); }));
@@ -10610,7 +10286,7 @@ async function schoolOneClick(button) {
     if (!$('schoolOutputMerge').checked) { $('schoolOutputMerge').click(); await wait(300); }
     const nameBox = $('schoolOutputHtmlName'), has = () => /\.html?$/i.test(nameBox.textContent.trim());
     if (!has()) $('schoolOutputTemplate').querySelector('.vault-viewer button').click();
-    if (!await until(has, 30000)) throw new Error('드라이브에서 조회 화면을 가져오지 못했습니다. ‘성적자료 보관함 → 조회 프로그램’ 폴더에 내신 조회 파일이 있는지 확인하세요.');
+    if (!await until(has, 30000)) throw new Error('드라이브에서 조회 화면을 가져오지 못했습니다. ‘보문고 웹앱 → 성적자료 → 조회 프로그램’ 폴더에 내신 조회 파일이 있는지 확인하세요.');
     note.textContent = '조회 파일을 만드는 중…';
     $('schoolOutputGenerate').click();
     const get = $('schoolOutputHtmlDownload');
@@ -10626,7 +10302,7 @@ async function mockOneClick(button) {
     note.textContent = '조회 화면을 가져오는 중…';
     const nameBox = $('mockOutputHtmlName'), has = () => /\.html?$/i.test(nameBox.textContent.trim());
     if (!has()) $('mockOutputChooseHtml').parentElement.querySelector('.vault-viewer button').click();
-    if (!await until(has, 30000)) throw new Error('드라이브에서 조회 화면을 가져오지 못했습니다. ‘성적자료 보관함 → 조회 프로그램’ 폴더에 모의고사 조회 파일이 있는지 확인하세요.');
+    if (!await until(has, 30000)) throw new Error('드라이브에서 조회 화면을 가져오지 못했습니다. ‘보문고 웹앱 → 성적자료 → 조회 프로그램’ 폴더에 모의고사 조회 파일이 있는지 확인하세요.');
     note.textContent = '한 파일로 만드는 중…';
     if (!await until(() => !$('mockOutputMerge').disabled, 15000)) throw new Error('조회 화면을 읽지 못했습니다.');
     $('mockOutputMerge').click();
@@ -11928,19 +11604,93 @@ function schoolSummary() {
   return !names.length ? '성적을 입력한 시험이 없습니다' : names.length === 1 ? names[0] : names[names.length - 1] + ' 외 ' + (names.length - 1) + '개 시험';
 }
 
-/* ---------- 다운로드할 파일 이름: ‘2027학년도 1학년 모의고사 성적 조회_3월 가채점.html’ ---------- */
+/* ---------- 마지막으로 들어간 시험 이름, 다운로드할 파일 이름: ‘2027학년도 1학년 모의고사 성적 조회_3월 가채점.html’ ---------- */
+function lastOf(kind, p) {
+  const g = Number(p.entities.settings.targetGrade), mine = s => String(s).trim().replace(new RegExp('^' + g + '학년\\s*'), '');
+  if (kind === 'mock') {
+    const rows = [...document.querySelectorAll('#mockOutputSelections tbody tr')].filter(tr => tr.querySelector('input[type=checkbox]')?.checked).map(tr => { const id = (tr.querySelector('input[type=checkbox]').getAttribute('aria-label') || '').split(' ')[0], [a, b] = id.split('-').map(Number); return {id, at: a * 100 + b, tr}; }).filter(x => x.at).sort((a, b) => a.at - b.at), x = rows.at(-1);
+    if (x) return mine(window.NxTools.examLabel(x.id)) + ' ' + (/가채점/.test(x.tr.children[2]?.textContent || '') ? '가채점' : '실채점');
+  } else {
+    const has = new Set((p.entities.records || []).filter(r => r.studentId).map(r => r.examId)), rank = {'1차지필': 1, '2차지필': 2, '학기말': 3}, x = (p.entities.exams || []).filter(e => has.has(e.id)).sort((a, b) => Number(a.grade) - Number(b.grade) || Number(a.semester) - Number(b.semester) || (rank[a.type] || 0) - (rank[b.type] || 0)).at(-1);
+    if (x) return (Number(x.grade) === g || !x.grade ? '' : x.grade + '학년 ') + (x.type === '학기말' ? x.semester + '학기말' : rank[x.type] ? x.semester + '학기 ' + rank[x.type] + '차 정기시험' : mine(x.name || x.id));
+  }
+  return '';
+}
 function nameOf(kind) {
   try {
-    const p = host.current(), st = p.entities.settings, g = Number(st.targetGrade), mine = s => String(s).trim().replace(new RegExp('^' + g + '학년\\s*'), ''); let last = '';
-    if (kind === 'mock') {
-      const rows = [...document.querySelectorAll('#mockOutputSelections tbody tr')].filter(tr => tr.querySelector('input[type=checkbox]')?.checked).map(tr => { const id = (tr.querySelector('input[type=checkbox]').getAttribute('aria-label') || '').split(' ')[0], [a, b] = id.split('-').map(Number); return {id, at: a * 100 + b, tr}; }).filter(x => x.at).sort((a, b) => a.at - b.at), x = rows.at(-1);
-      if (x) last = mine(window.NxTools.examLabel(x.id)) + ' ' + (/가채점/.test(x.tr.children[2]?.textContent || '') ? '가채점' : '실채점');
-    } else {
-      const has = new Set((p.entities.records || []).filter(r => r.studentId).map(r => r.examId)), rank = {'1차지필': 1, '2차지필': 2, '학기말': 3}, x = (p.entities.exams || []).filter(e => has.has(e.id)).sort((a, b) => Number(a.grade) - Number(b.grade) || Number(a.semester) - Number(b.semester) || (rank[a.type] || 0) - (rank[b.type] || 0)).at(-1);
-      if (x) last = (Number(x.grade) === g || !x.grade ? '' : x.grade + '학년 ') + (x.type === '학기말' ? x.semester + '학기말' : rank[x.type] ? x.semester + '학기 ' + rank[x.type] + '차 정기시험' : mine(x.name || x.id));
-    }
+    const p = host.current(), st = p.entities.settings, g = Number(st.targetGrade), last = lastOf(kind, p);
     return ([st.year ? st.year + '학년도' : '', g ? g + '학년' : '', K[kind].label, '성적 조회'].filter(Boolean).join(' ') + (last ? '_' + last : '')).replace(/[\\/:*?"<>|]/g, ' ').replace(/\s+/g, ' ').trim() + '.html';
   } catch (e) { return ''; }
+}
+
+/* ---------- 내신 성적조회 화면에 올리기 ---------- */
+const SITE = 'https://bomunhs.github.io/grade/', UP = {list: null, loading: false, error: '', running: false, done: false, pid: ''};
+const cohortNow = () => { const p = host.current(); return p ? window.CohortInfo.year(p) : null; };
+const shownNow = () => UP.list?.find(x => x.cohort === cohortNow() && x.app === 'grade') || null;
+const fmtAt = iso => { const d = new Date(iso), now = new Date(); return (d.getFullYear() === now.getFullYear() ? '' : d.getFullYear() + '년 ') + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+const upSay = (text, bad) => { const n = U.school?.upStatus; if (!n) return; n.textContent = text || ''; n.classList.toggle('error', !!bad); };
+async function upLoad() {
+  if (UP.loading || !window.Vault?.connected()) return; UP.loading = true; UP.error = ''; upRender();
+  try { UP.list = (await window.Vault.api('show.list')).items; } catch (e) { UP.error = e.message || String(e); }
+  UP.loading = false; upRender();
+}
+function upPut(item) { UP.list = [...(UP.list || []).filter(x => !(x.cohort === item.cohort && x.app === item.app)), item]; }
+async function gz(data) {
+  if (!('CompressionStream' in window)) throw new Error('이 브라우저에서는 올릴 수 없습니다. 최신 크롬이나 엣지에서 열어 주세요.');
+  const bytes = new Uint8Array(await new Response(new Blob([JSON.stringify(data)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
+  let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)), b => b.toString(16).padStart(2, '0')).join('');
+  return {data: btoa(s), hash};
+}
+async function upRun(job) {
+  if (UP.running) return; UP.running = true; UP.done = false; upRender();
+  try { await job(); } catch (e) { upSay(e.message || String(e), true); } finally { UP.running = false; upRender(); }
+}
+async function upload() {
+  const p = host.current(); if (!p || UP.running || S.school.running || S.school.asking) return;
+  if (!await window.NxGap.ready('school').catch(e => { upSay(e.message || String(e), true); return false; })) return;
+  const cohort = cohortNow(), st = p.entities.settings, g = Number(st.targetGrade), last = lastOf('school', p), now = shownNow()?.now, dirty = window.FileSession?.state().dirty;
+  if (!Number.isInteger(cohort) || !last) { upSay(last ? '입학연도를 알 수 없습니다. 학교 · 학년 정보를 확인해 주세요.' : '입력한 내신 성적이 없습니다.', true); return; }
+  const body = [window.NxPop.rows([['올릴 성적', st.year + '학년도 ' + g + '학년 · ' + last + '까지'], ['학생', window.NxMoved.total(p)], ['지금 올라간 것', now ? now.last + ' (' + fmtAt(now.at) + ')' : '없음']]),
+    el('p', '올리면 선생님들이 내신 성적조회에서 바로 볼 수 있습니다.' + (now ? ' 지금 올라간 성적은 새 성적으로 바뀌고, 되돌릴 수 있습니다.' : ''))];
+  if (dirty) body.push(el('p', '아직 저장하지 않은 내용이 있습니다. 그 내용도 함께 올라갑니다.', 'editor-warning'));
+  if (!await window.NxPop.pop({title: '내신 성적조회에 올릴까요?', id: 'upAsk', wide: true, ok: '올리기', body})) return;
+  await upRun(async () => {
+    upSay('올릴 성적을 만드는 중…');
+    const data = await window.NativeSchoolOutput.data(); delete data.info.expire;                  // 조회 기간은 파일에만 쓴다. 조회 화면에서는 졸업한 학년이 저절로 빠진다.
+    if (!data.students?.length) throw new Error('올릴 학생이 없습니다.');
+    if (host.current()?.id !== p.id || host.current()?.revision !== p.revision) throw new Error('그 사이 성적이 바뀌었습니다. 다시 눌러 주세요.');
+    upSay('올리는 중…'); const box = await gz(data);
+    upPut((await window.Vault.api('show.put', {cohort, app: 'grade', ...box, year: Number(st.year) || 0, students: data.students.length, last})).item);
+    UP.done = true; upSay('');
+  });
+}
+async function upBack() {
+  const x = shownNow(); if (!x?.before) return;
+  const body = [window.NxPop.rows([['지금 올라간 것', x.now ? x.now.last + ' (' + fmtAt(x.now.at) + ')' : '없음'], ['되돌릴 성적', x.before.last + ' (' + fmtAt(x.before.at) + ')']]), el('p', x.now ? '다시 누르면 지금 성적으로 돌아올 수 있습니다.' : '다시 선생님들이 볼 수 있게 됩니다.')];
+  if (await window.NxPop.pop({title: '이전에 올린 성적으로 되돌릴까요?', id: 'upBackAsk', wide: true, ok: '되돌리기', body})) upRun(async () => { upPut((await window.Vault.api('show.back', {cohort: x.cohort, app: 'grade'})).item); upSay('이전 성적으로 되돌렸습니다.'); });
+}
+async function upStop() {
+  const x = shownNow(); if (!x?.now) return;
+  if (await window.NxPop.pop({title: '조회 화면에서 내릴까요?', id: 'upStopAsk', ok: '내리기', body: [el('p', '선생님들이 이 학년의 내신 성적을 볼 수 없게 됩니다. 성적관리에 저장한 성적은 그대로이고, 다시 올릴 수 있습니다.')]})) upRun(async () => { upPut((await window.Vault.api('show.stop', {cohort: x.cohort, app: 'grade'})).item); upSay('조회 화면에서 내렸습니다.'); });
+}
+function upBuild(root, after) {
+  const box = el('section', null, 'po-act po-up'), now = el('p', '', 'po-now'), go = el('button', '조회 화면에 올리기', 'primary'), status = el('p', '', 'po-status'), ok = el('div', null, 'po-result'), open = el('a', '내신 성적조회 열기', 'po-open'), links = el('div', null, 'po-links');
+  const back = el('button', '이전 성적으로 되돌리기', 'text-button'), stop = el('button', '조회 화면에서 내리기', 'text-button');
+  go.id = 'upGo'; now.id = 'upNow'; status.id = 'upStatus'; back.id = 'upBack'; stop.id = 'upStop'; status.setAttribute('role', 'status'); ok.hidden = true; for (const b of [go, back, stop]) b.type = 'button';
+  open.href = SITE; open.target = '_blank'; open.rel = 'noopener'; ok.append(el('span', '올렸습니다', 'po-rok'), el('span', '선생님들이 바로 볼 수 있습니다.'), open);
+  links.append(back, stop); box.append(go, status, ok, now, links); after.after(box);
+  go.addEventListener('click', upload); back.addEventListener('click', upBack); stop.addEventListener('click', upStop);
+  return {up: box, upNow: now, upGo: go, upStatus: status, upOk: ok, upLinks: links, upBackB: back, upStopB: stop};
+}
+function upRender() {
+  const u = U.school; if (!u?.up) return;
+  const p = host.current(), on = !!window.Vault?.connected(), x = shownNow(), set = (n, t) => { if (n.textContent !== t) n.textContent = t; };
+  if (UP.pid !== (p?.id || '') + ':' + (p?.revision || 0)) { if (UP.pid) { UP.done = false; } UP.pid = (p?.id || '') + ':' + (p?.revision || 0); }
+  set(u.upNow, !on ? '로그인해야 올릴 수 있습니다.' : UP.error ? UP.error : !UP.list ? '지금 올라간 성적을 확인하는 중…' : x?.now ? '지금 올라간 성적: ' + x.now.last + ' · ' + fmtAt(x.now.at) + ' · ' + x.now.by : '아직 올린 성적이 없습니다.');
+  u.upNow.classList.toggle('error', on && !!UP.error);
+  u.upGo.disabled = UP.running || !p || !on; set(u.upGo, UP.running ? '올리는 중…' : UP.done ? '다시 올리기' : '조회 화면에 올리기'); u.upGo.className = UP.done ? 'secondary' : 'primary';
+  u.upOk.hidden = !UP.done || UP.running; u.upBackB.hidden = !x?.before; u.upStopB.hidden = !x?.now; u.upLinks.hidden = !on || !x; u.upBackB.disabled = u.upStopB.disabled = UP.running;
 }
 
 /* ---------- 화면 ---------- */
@@ -11977,6 +11727,13 @@ function build(kind) {
   const rest = [...page.children].filter(n => n !== stage);
   stage.before(root); root.append(r1.r, r2.r, r3.r, act, more);
   r1.body.append(stage);
+  let extra = {};
+  if (kind === 'school') {   // 내신은 조회 화면에 올린다. 파일로 만드는 것은 비상용으로 접어 둔다.
+    const files = el('details', null, 'po-more po-files'); files.id = 'plainOutFiles-school'; files.append(el('summary', '조회 파일로 만들기 (인터넷이 안 될 때)'));
+    r1.r.after(files); files.append(r2.r, r3.r, act, more); extra = {files, ...upBuild(root, r1.r)};
+    r1.r.querySelector('strong').textContent = '포함할 성적'; r2.r.querySelector('strong').textContent = '조회 화면 파일'; r3.r.querySelector('strong').textContent = '조회 기간';
+    files.addEventListener('toggle', () => tick());
+  }
   if (kind === 'mock') {
     const group = el('div', null, 'po-group'); group.append(el('h3', '시험 순서 · 반·번호를 보여 줄 학년 · 단계별로 직접 만들기'));
     const grade = $('mockOutputGrade')?.closest('.mock-connect'), order = stage.querySelector('details.output-extra');
@@ -11984,7 +11741,7 @@ function build(kind) {
     more.append(group);
   }
   for (const n of rest) if (!n.matches('.page-heading, .file-scope-note, .mock-workflow, .output-guide')) more.append(n);
-  U[kind] = {root, r1, r2, r3, fname, sub, pick, drive, list, go, status, result, rname, more};
+  U[kind] = {root, r1, r2, r3, fname, sub, pick, drive, list, go, status, result, rname, more, ...extra};
 }
 function render(kind) {
   const u = U[kind], s = S[kind], c = K[kind]; if (!u) return;
@@ -12012,11 +11769,12 @@ function tick() {
         if (kind === 'mock') setTimeout(() => { try { checkAll(); } catch (e) {} }, 60);
         else { const d = document.querySelector('#schoolSourceStage details.file-scope-details'); if (d) d.open = false; }
         if (s.file && !hasHtml(kind)) inject(kind);
-        if (!s.file && !s.tried && connected()) { s.tried = true; fromDrive(kind, ''); }
+        if (kind === 'school') { upSay(''); UP.done = false; upLoad(); U.school.files.open = false; }
         window.PlainExpire?.tick?.();
       }
       s.open = open;
-      if (open) render(kind);
+      if (open && !s.file && !s.tried && connected() && (kind === 'mock' || U.school.files.open)) { s.tried = true; fromDrive(kind, ''); }
+      if (open) { render(kind); if (kind === 'school') { if (!UP.list && !UP.loading && !UP.error) upLoad(); upRender(); } }
     } catch (e) { console.warn('[plain-output]', e); }
   }
 }
@@ -12041,7 +11799,7 @@ const ICON = {
   settings: '<circle cx="12" cy="12" r="3"></circle><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"></path>'
 };
 let page = '', tab = 'drive', origin = '처음 화면', built = false, sawCatalog = false;
-const PAGES = {output: '조회 파일', settings: '설정'};
+const PAGES = {output: '성적조회', settings: '설정'};
 
 /* ---------- 지금 어느 화면인지 ---------- */
 function whereLabel() {
@@ -12130,7 +11888,7 @@ function mark() {
   for (const name of Object.keys(PAGES)) $('nxPage-' + name)?.classList.toggle('on', page === name);
   caption();
 }
-function caption() { for (const [id, text] of [['nxNavOutput', grade() ? '모의고사용' : '내신용·모의고사용'], ['nxNavSettings', grade() ? '드라이브·PC 파일' : '드라이브·학교 정보']]) { const cap = $(id)?.querySelector('small'); if (cap && cap.textContent !== text) cap.textContent = text; } }
+function caption() { for (const [id, text] of [['nxNavOutput', grade() ? '모의고사' : '내신·모의고사'], ['nxNavSettings', grade() ? '드라이브·PC 파일' : '드라이브·학년 담당']]) { const cap = $(id)?.querySelector('small'); if (cap && cap.textContent !== text) cap.textContent = text; } }
 function leaveConnect() { const d = $('vaultDialog'); if (d?.open && !window.Vault?.state().busy) d.close(); }
 function leave() { if (!page) return; if (page === 'settings') leaveConnect(); page = ''; mark(); }
 function show(name, sub) {
@@ -12164,11 +11922,11 @@ function openOutput(key, card) {
   };
   attempt();
 }
-function outputCard(title, text, state, key) {
+function outputCard(title, text, state, key, act = '만들기') {
   const card = el('section', null, 'nx-card nx-choice');
   const body = el('div'), why = el('p', '', 'nx-why'); why.hidden = true; why.setAttribute('role', 'status');
   body.append(el('h2', title), el('p', text), el('p', state, 'nx-state'), why);
-  card.append(body, btn('만들기', 'secondary', () => openOutput(key, card))); return card;
+  card.append(body, btn(act, 'secondary', () => openOutput(key, card))); return card;
 }
 let outputSig = null;
 function renderOutput() {
@@ -12181,12 +11939,12 @@ function renderOutput() {
   const sig = [p.id, grade() ? 1 : 0, schoolDone, mockDone].join('|');
   if (sig === outputSig && box.children.length) return;            // 같은 내용이면 다시 그리지 않는다(단추를 누르는 순간에 단추가 바뀌면 눌림이 사라진다)
   outputSig = sig; box.replaceChildren();
-  if (!grade()) box.append(outputCard('내신 조회 파일', '교사용 내신 성적 조회 파일입니다.', schoolDone ? '성적을 입력한 시험 ' + schoolDone + '개' : '입력한 내신 성적이 없습니다.', 'school-output'));
+  if (!grade()) box.append(outputCard('내신 성적조회', '선생님들이 보는 내신 성적조회 화면에 올립니다.', schoolDone ? '성적을 입력한 시험 ' + schoolDone + '개' : '입력한 내신 성적이 없습니다.', 'school-output', '올리기'));
   box.append(outputCard('모의고사 조회 파일', '교사용 모의고사 성적 조회 파일입니다.', mockDone ? '성적을 입력한 시험 ' + mockDone + '개' : '입력한 모의고사 성적이 없습니다.', 'mock-output'));
 }
 
 /* ---------- 설정 ---------- */
-const TABS = [['drive', '드라이브 자료'], ['ids', '아이디 관리'], ['info', '학교 · 학년 정보'], ['exams', '모의고사 시험 목록'], ['files', 'PC 파일로 저장 · 열기']];
+const TABS = [['drive', '드라이브 자료'], ['ids', '학년 담당'], ['info', '학교 · 학년 정보'], ['exams', '모의고사 시험 목록'], ['files', 'PC 파일로 저장 · 열기']];
 function row(label, value) { const r = el('div', null, 'nx-row'); r.append(el('span', label), el('strong', value || '—')); return r; }
 function renderSettings() {
   const side = $('nxSetTabs'); if (!side) return;
@@ -12194,7 +11952,7 @@ function renderSettings() {
   const boss = window.Vault?.admin() === true, open = key => key === 'ids' ? boss : !g || key === 'drive' || key === 'files';
   if (!open(tab)) { tab = 'drive'; if (!$('vaultDialog').open) window.Vault?.open().catch(() => {}); }
   for (const b of side.children) { const on = b.dataset.tab === tab; if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); b.hidden = !open(b.dataset.tab); }
-  const lead = $('nxSetLead'), text = boss ? '드라이브 자료, 선생님 아이디, 학교 정보를 관리합니다.' : g ? '드라이브에 저장된 자료를 보고, PC 파일로 저장하거나 엽니다.' : '드라이브 자료와 학교 정보를 관리합니다.'; if (lead.textContent !== text) lead.textContent = text;
+  const lead = $('nxSetLead'), text = boss ? '드라이브 자료, 학년 담당, 학교 정보를 관리합니다.' : g ? '드라이브에 저장된 자료를 보고, PC 파일로 저장하거나 엽니다.' : '드라이브 자료와 학교 정보를 관리합니다.'; if (lead.textContent !== text) lead.textContent = text;
   for (const [key] of TABS) $('nxSet-' + key).hidden = key !== tab;
   if (tab === 'ids') window.NxAccount?.render();
   const info = $('nxInfoRows'), infoSig = p ? [p.id, p.revision].join('|') : '';
@@ -12241,9 +11999,9 @@ function buildSettings(main) {
 function build() {
   if (built) return;
   const main = document.querySelector('main.content'), menu = $('enNav'); if (!main || !menu || !$('plainHomeNav')) return;
-  menu.append(navButton('nxNavOutput', '조회 파일', '내신용·모의고사용', ICON.output, () => show('output')), navButton('nxNavSettings', '설정', '드라이브·학교 정보', ICON.settings, () => show('settings', 'drive')));
+  menu.append(navButton('nxNavOutput', '성적조회', '내신·모의고사', ICON.output, () => show('output')), navButton('nxNavSettings', '설정', '드라이브·학교 정보', ICON.settings, () => show('settings', 'drive')));
   const out = el('section', null, 'nx-page'); out.id = 'nxPage-output';
-  const head = el('div', null, 'nx-head'); head.append(el('h1', '조회 파일'), el('p', '선생님이 성적을 조회할 때 사용하는 파일을 만듭니다. 학년 전체 학생의 성적이 들어 있으므로 학생에게 전달하지 마세요.'));
+  const head = el('div', null, 'nx-head'); head.append(el('h1', '성적조회'), el('p', '선생님들이 보는 성적조회 화면에 성적을 올립니다. 학년 전체 학생의 성적이므로 학생에게 보여 주거나 전달하지 마세요.'));
   const list = el('div', null, 'nx-cards'); list.id = 'nxOutputList';
   const empty = el('p', '학년 자료를 먼저 열어 주세요.', 'nx-help'); empty.id = 'nxOutputEmpty';
   out.append(head, list, empty); main.append(out);
